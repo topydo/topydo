@@ -168,7 +168,13 @@ Error message and password prompt
 
 <li>$:/state/showeditpreview</li>
 
+<li>$:/state/tab--1498284803</li>
+
+<li>$:/state/tab/sidebar--1835078512</li>
+
 <li>$:/StoryList</li>
+
+<li>$:/temp/advancedsearch</li>
 
 <li>$:/temp/info-plugin</li>
 
@@ -225,8 +231,6 @@ Error message and password prompt
 <li>ColumnUI</li>
 
 <li>ColumnUICommandLine</li>
-
-<li>ComingSoon</li>
 
 <li>Command</li>
 
@@ -329,8 +333,6 @@ Error message and password prompt
 <li>do</li>
 
 <li>DotOutput</li>
-
-<li>Draft of 'CLI'</li>
 
 <li>edit</li>
 
@@ -9081,7 +9083,16 @@ Changelog0.14</pre>
 <div created="20180130120934155" modified="20180130120934155" title="$:/state/showeditpreview">
 <pre>yes</pre>
 </div>
-<div list="pri Welcome Features GettingStarted Demo AboutTopydo Links Changelog0.14" title="$:/StoryList">
+<div created="20261127172403921" modified="20261127173810406" title="$:/state/tab--1498284803">
+<pre>$:/core/ui/AdvancedSearch/Filter</pre>
+</div>
+<div created="20261127172923594" modified="20261127174218119" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Open</pre>
+</div>
+<div list="Welcome Features GettingStarted Demo AboutTopydo Links Changelog0.14" title="$:/StoryList">
+<pre></pre>
+</div>
+<div created="20261127172400113" modified="20261127173738511" title="$:/temp/advancedsearch">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -9097,7 +9108,7 @@ Changelog0.14</pre>
         },
         &quot;$:/info/url/full&quot;: {
             &quot;title&quot;: &quot;$:/info/url/full&quot;,
-            &quot;text&quot;: &quot;file:///home/user/topydo/docs/index.html&quot;
+            &quot;text&quot;: &quot;file:///C:/Users/me/Proton%20Drive/bramschoenmakers/My%20files/40-49%20Vrije%20tijd/47%20Hobby/47.10%20topydo/topydo/docs/index.html&quot;
         },
         &quot;$:/info/url/host&quot;: {
             &quot;title&quot;: &quot;$:/info/url/host&quot;,
@@ -9117,7 +9128,7 @@ Changelog0.14</pre>
         },
         &quot;$:/info/url/pathname&quot;: {
             &quot;title&quot;: &quot;$:/info/url/pathname&quot;,
-            &quot;text&quot;: &quot;/home/user/topydo/docs/index.html&quot;
+            &quot;text&quot;: &quot;/C:/Users/me/Proton%20Drive/bramschoenmakers/My%20files/40-49%20Vrije%20tijd/47%20Hobby/47.10%20topydo/topydo/docs/index.html&quot;
         },
         &quot;$:/info/url/search&quot;: {
             &quot;title&quot;: &quot;$:/info/url/search&quot;,
@@ -9125,13 +9136,13 @@ Changelog0.14</pre>
         },
         &quot;$:/info/url/origin&quot;: {
             &quot;title&quot;: &quot;$:/info/url/origin&quot;,
-            &quot;text&quot;: &quot;file://&quot;
+            &quot;text&quot;: &quot;null&quot;
         }
     }
 }</pre>
 </div>
-<div created="20180228114714013" modified="20221002020637138" title="$:/temp/search">
-<pre>pri</pre>
+<div created="20180228114714013" modified="20261128184953382" title="$:/temp/search">
+<pre>config</pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.15">
 <pre>{
@@ -9262,7 +9273,7 @@ with large swaths of todo items. The [[CLI]] and a [[GUI|ColumnUI]] should compl
 In order to achieve the long term vision of a perfect todo list, I needed a solid
 foundation in a solid language. Hence the rewrite in Python.</pre>
 </div>
-<div bag="default" command-description="Adds a new todo item to your list." created="20160503071628915" modified="20160726201758101" revision="0" tags="Command" title="add" type="text/vnd.tiddlywiki">
+<div bag="default" command-description="Adds a new todo item to your list." created="20160503071628915" modified="20261127130121771" revision="0" tags="Command" title="add" type="text/vnd.tiddlywiki">
 <pre>The `add` subcommand adds a new todo item to your list.
 
 This subcommand does the following things:
@@ -9285,7 +9296,7 @@ topydo add &quot;Oops, forgot the priority! (A)&quot;
   results in an item with priority A.
 &lt;/div&gt;
 
-* [[Dependencies]] are recorded. The same [[operators|DependencyOperator]] as supported by the &lt;&lt;cmd dep&gt;&gt; subcommand, except they need to be written as a [[tag|Tag]]. These dependency tags are removed and replaced with the appropriate `id` or `p` tag.&lt;div&gt;
+* [[Dependencies]] are recorded. The same [[operators|DependencyOperator]] as are supported by the &lt;&lt;cmd dep&gt;&gt; subcommand, except they need to be written as a [[tag|Tag]]. These dependency tags are removed and replaced with the appropriate `id` or `p` tag.&lt;div&gt;
 
 ```
 topydo add &quot;This item needs to be completed first! before:3&quot;
@@ -9307,7 +9318,7 @@ Water the flowers due:fri (C)
 (C) 2015-06-02 Water the flowers due:2015-06-05
 ```
 
-As you can see, you can enter the items exactly in your imported todo file as you normally would do with `topydo add`. When importing, all tags, priorities and creation dates will be properly set.
+As you can see, you can enter the items exactly in your imported todo file as you normally would with `topydo add`. When importing, all tags, priorities and creation dates will be properly set.
 
 You can also use `-` as a filename which will read the items line by line from the standard input. Doing so, you can enter multiple items at once:
 
@@ -9318,10 +9329,10 @@ Book tickets for concert due:tomorrow (B)
 END
 ```</pre>
 </div>
-<div bag="default" created="20160518110324521" modified="20160622140306561" revision="0" tags="Configuration" title="Aliases" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160518110324521" modified="20261127130215597" revision="0" tags="Configuration" title="Aliases" type="text/vnd.tiddlywiki">
 <pre>In the [[configuration|Configuration]] file you can specify aliases for certain commands, typically used to make shortcuts for particular invocations of &lt;&lt;cmd ls&gt;&gt; and &lt;&lt;cmd tag&gt;&gt;. This functionality is similar to aliases on a Unix shell (bash, zsh, etc.).
 
-Every alias will be recognized as a subcommand to topydo. Suppose you have `x = do` in the //aliases// section of your configuration file, you can run this instead to complete an item:
+Every alias will be recognized as a subcommand to topydo. Suppose you have `x = do` in the //aliases// section of your configuration file. You can run this instead to complete an item:
 
 ```
 topydo x 1
@@ -9344,12 +9355,12 @@ star = tag {} star 1
 unstar = tag {} star
 ```</pre>
 </div>
-<div bag="default" created="20160522112919469" modified="20160801104851021" revision="0" title="Android" type="text/vnd.tiddlywiki">
-<pre>There is no native build of topydo for Android, however, with [[termux|https://termux.com]] it is possible to run it.
+<div bag="default" created="20160522112919469" modified="20261127130521380" revision="0" title="Android" type="text/vnd.tiddlywiki">
+<pre>There is no native build of topydo for Android; however, with [[termux|https://termux.com]] it is possible to run it.
 
 !! Installation
 
-# Download and install termux from the [[Google Play Store|https://play.google.com/store/apps/details?id=com.termux]].
+# Download and install termux from [[F-Droid|https://f-droid.org/en/packages/com.termux/]].
 
 # Once installed, install Python 3 in the termux environment: `apt-get install python`
 
@@ -9387,12 +9398,12 @@ topydo append 1 due:tomorrow
 <div bag="default" command-description="Trigger a manual [[archiving|Archiving]] action." created="20160704103605137" modified="20160726201906543" revision="0" tags="Command" title="archive" type="text/vnd.tiddlywiki">
 <pre>Trigger a manual [[archiving|Archiving]] action.</pre>
 </div>
-<div bag="default" created="20160627194047811" modified="20160723220601088" revision="0" title="Archiving" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160627194047811" modified="20261127130755638" revision="0" title="Archiving" type="text/vnd.tiddlywiki">
 <pre>When completing a todo item, the completed item is moved to a separate text file, typically called &lt;&lt;path done.txt&gt;&gt; located in the same directory as the &lt;&lt;path todo.txt&gt;&gt; file. This is called archiving.
 
 The name and location of the archive file can be [[configured|ConfigArchiveFilename]]. It can also be overridden with the `-d` flag when [[invoking topydo|CommandlineParameters]].
 
-You can disable archiving by passing the `-a` flag to the topydo command as a [[parameter|CommandlineParameters]]. If you'd like to disable archiving, leave the path in the [[configuration|ConfigArchiveFilename]] empty.
+You can disable archiving by passing the `-a` flag to the topydo command as a [[parameter|CommandlineParameters]]. Alternatively, to disable archiving permanently, leave the archive path in the [[configuration|ConfigArchiveFilename]] empty.
 
 To trigger a manual archive action, use the &lt;&lt;cmd archive&gt;&gt; subcommand. When no archive path is configured in the configuration file, the file &lt;&lt;path done.txt&gt;&gt; is used in the current working directory.
 </pre>
@@ -9405,12 +9416,12 @@ To trigger a manual archive action, use the &lt;&lt;cmd archive&gt;&gt; subcomma
 * Contexts (press //Tab// after `@`)
 * Dates (press //Tab// after `due:` or `t:`, or the corresponding tags that were [[configured|TagDue]])</pre>
 </div>
-<div bag="default" created="20160603104140081" modified="20160603104739482" revision="0" tags="" title="AverageImportance" type="text/vnd.tiddlywiki">
-<pre>topydo takes the calculation of the [[importance|Importance]] value a step further by taking [[dependencies|Dependencies]] into account. The idea is that items gain more importance if they have important parent items.
+<div bag="default" created="20160603104140081" modified="20261127130937895" revision="0" tags="" title="AverageImportance" type="text/vnd.tiddlywiki">
+<pre>topydo takes the calculation of the [[importance|Importance]] value a step further by taking [[dependencies|Dependencies]] into account. The idea is that items gain more importance if their parent items are important.
 
 The average importance of a todo item is defined by taking the average of the importance value of the item itself and the importance values of all its parent items (direct and indirect parents).
 
-It may be the case that the average importance is lower than the item's own importance. This may happen if a high priority item has low priority parent items. In that case, the normal importance value is used.
+It may be the case that the average importance is lower than the item's own importance. This happens if a high priority item has low priority parent items. In that case, the normal importance value is used.
 
 ! Example
 
@@ -9424,12 +9435,12 @@ Consider this todo.txt file:
 
 The normal importance values are 5, 2 and 2 respectively. However, //Baz// is a child item of the important item //Foo//. Therefore, the average importance of //Baz// is (5+0)/2 = 2.5. This makes //Baz// more important than //Bar//.</pre>
 </div>
-<div bag="default" created="20160622122743129" modified="20160704103725696" revision="0" title="Backups" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160622122743129" modified="20261127131129545" revision="0" title="Backups" type="text/vnd.tiddlywiki">
 <pre>After each modification of the &lt;&lt;path todo.txt&gt;&gt; file using topydo, a backup of the old todo file and the [[archive|Archiving]] file is stored along with the &lt;&lt;path todo.txt&gt;&gt; file (typically it is located at &lt;&lt;path .todo.bak&gt;&gt; in the same directory).
 
 One can revert the last command(s) by executing the &lt;&lt;cmd revert&gt;&gt; subcommand. The configuration option [[backup_count|ConfigBackupCount]] sets the number of snapshots that should be stored (defaulting to {{ConfigBackupCount!!config-default}}).
 
-You can not revert to a previous state when the &lt;&lt;path todo.txt&gt;&gt; file was modified with other editors / applications than topydo in the meantime.</pre>
+You cannot revert to a previous state when the &lt;&lt;path todo.txt&gt;&gt; file was modified in the meantime by other editors / applications than topydo.</pre>
 </div>
 <div created="20170813130313659" modified="20170813130711660" title="ChangeLog">
 <pre>&lt;ul&gt;
@@ -9469,7 +9480,7 @@ will interpret value as a [[relative date|RelativeDates]] and convert to an
 
 * Change: output in [[column UI|ColumnUI]] remains visible when `:` is pressed (in contrast to `Enter` or `Escape` which discards output).</pre>
 </div>
-<div bag="default" created="20170813125306256" modified="20170813140139747" revision="0" tags="ChangeLog" title="Changelog0.13" type="text/vnd.tiddlywiki">
+<div bag="default" created="20170813125306256" modified="20261127174210236" revision="0" tags="ChangeLog" title="Changelog0.13" type="text/vnd.tiddlywiki">
 <pre>* New: make the [[text editor|edit]] configurable. It can be specified in the [[configuration|Configuration]] file or the editor can be passed with `topydo edit -E nano`. This makes it also much easier to introduce 'filters', to process (a selection of) todo items through an [[external command|ExternalCommands]].
 
 * New: with `revert ls` you can list all [[backups|Backups]], with `revert NUM` you can restore backup NUM (thanks to &lt;&lt;ghuser mruwek&gt;&gt;).
@@ -9512,7 +9523,7 @@ will interpret value as a [[relative date|RelativeDates]] and convert to an
 
 * Fix: make `add -f` more robust when the file does not exist (thanks to &lt;&lt;ghuser mruwek&gt;&gt;).
 
-* Fix: `ls -n` would not print anything under some circumstances, e.g. when todos are [[hidden|ConfigHiddenItemTags]].
+* Fix: `ls -n` would not print anything under some circumstances, e.g. when todo items are [[hidden|ConfigHiddenItemTags]].
 
 * Fix: Do not apply [[numerical/date filtering|FilterExpressions]] (&lt;, &gt;, =) when a tag appears more than once.
 
@@ -9545,14 +9556,14 @@ will interpret value as a [[relative date|RelativeDates]] and convert to an
 * Change: report the new repository home.
 </pre>
 </div>
-<div bag="default" created="20160620172437687" modified="20160715052254865" revision="0" summary="The default UI that can be invoked right from the shell (Bash, zsh, ...)" tags="UI" title="CLI" type="text/vnd.tiddlywiki">
-<pre>This is the traditional user interface, where topydo is invoked from the shell using [[subcommands|Command]]. Topydo exits after each invocation (exit code 0 if successful, otherwise a value larger than 0).
+<div bag="default" created="20160620172437687" modified="20261127131213949" revision="0" summary="The default UI that can be invoked right from the shell (Bash, zsh, ...)" tags="UI" title="CLI" type="text/vnd.tiddlywiki">
+<pre>This is the traditional user interface, where topydo is invoked from the shell using [[subcommands|Command]]. topydo exits after each invocation (exit code 0 if successful, otherwise a value larger than 0).
 
 The topydo executable accepts a number of [[commandline parameters|CommandlineParameters]].
 
 Be careful for [[escaping|Escaping]] some special characters on the shell, for instance parentheses to denote priorities.</pre>
 </div>
-<div bag="default" created="20160622144400245" modified="20170719121404668" revision="0" tags="" title="Colors" type="">
+<div bag="default" created="20160622144400245" modified="20261127131459265" revision="0" tags="" title="Colors" type="">
 <pre>Colors appear in various areas:
 
 * items are colored after their priority;
@@ -9561,7 +9572,7 @@ Be careful for [[escaping|Escaping]] some special characters on the shell, for i
 
 !! Color names and codes
 
-topydo can be used in a 16 [[color configuration|ConfigColors]] (default) or using 256 colors. Alternatively, the 16 base colors can also be specified by their name instead of their (ANSI) color code.
+topydo can be used with a 16-color [[color configuration|ConfigColors]] (default) or with 256 colors. Alternatively, the 16 base colors can also be specified by their name instead of their (ANSI) color code.
 
 |!Name|!ANSI code|
 |`black`|0|
@@ -9581,17 +9592,17 @@ topydo can be used in a 16 [[color configuration|ConfigColors]] (default) or usi
 |`light-cyan`|14|
 |`white`|15|
 
-When using a number larger than 15, a color from the 256 color range will be taken along [[this color scheme used by xterm|http://en.wikipedia.org/wiki/File:Xterm_256color_chart.svg]].</pre>
+When using a number larger than 15, a color from the 256 color range will be chosen according to [[the color scheme used by xterm|http://en.wikipedia.org/wiki/File:Xterm_256color_chart.svg]].</pre>
 </div>
-<div bag="default" created="20160625185134138" modified="20160625190400769" revision="0" tags="ColumnUI" title="Column" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160625185134138" modified="20261127131601454" revision="0" tags="ColumnUI" title="Column" type="text/vnd.tiddlywiki">
 <pre>A column consists of a number of properties:
 
 * A [[filter expression|FilterExpressions]];
 * A [[sort expression|SortExpression]]. Defaults to the sort expression in the [[configuration|ConfigSortExpression]] if left empty.
-* A boolean value whether only [[relevent|Relevancy]] items should be shown or everything.
+* A boolean value indicating whether only [[relevant|Relevancy]] items should be shown or everything.
 * An optional title. The filter expression will be used as a title if left empty.</pre>
 </div>
-<div bag="default" created="20160625140612185" modified="20161216180028742" revision="0" tags="Configuration ColumnUI" title="ColumnConfiguration" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160625140612185" modified="20261127131747962" revision="0" tags="Configuration ColumnUI" title="ColumnConfiguration" type="text/vnd.tiddlywiki">
 <pre>The [[column UI|ColumnUI]] reads an additional configuration file with [[column definitions|Column]] that should be created on startup. topydo looks in the following files:
 
 * &lt;&lt;path /etc/topydo_columns.conf&gt;&gt;
@@ -9609,7 +9620,7 @@ topydo columns -l /path/to/columns.conf
 
 !! Column definition
 
-For each column a section is created in this ini file. Each item corresponds to a part of the [[column definition|Column]].
+For each column, a section is created in this configuration file with ini format. Each item corresponds to a part of the [[column definition|Column]].
 
 |!Option|!Description|
 |`title`|Column title.|
@@ -9638,7 +9649,7 @@ title = Starred
 filterexpr = star:1
 show_all = 1</pre>
 </div>
-<div bag="default" created="20160627182106690" modified="20160811100133899" revision="0" tags="ColumnUI" title="ColumnKeyMap" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160627182106690" modified="20261127131941270" revision="0" tags="ColumnUI" title="ColumnKeyMap" type="text/vnd.tiddlywiki">
 <pre>It is possible to map a key or a sequence of keys to a command. The default keys can be found in [[this table|ColumnShortcuts]]. This can be done in the `[column_keymap]` group in the [[configuration|Configuration]] file.
 
 !! Format
@@ -9660,7 +9671,7 @@ A key consists of one or more characters that have to be typed to execute the co
 ** `&lt;C-a&gt;` stands for Control-a.
 ** `&lt;M-a&gt;` stands for Meta-a (or Alt-a)
 
-When keys overlap, topydo will wait a tiny moment for further input, otherwise it will execute the action for the shortest keystroke. For example, when having `g` or `gg` mapped to some action, a press `g` will wait whether a consecutive `g` will be pressed.
+When keys overlap, topydo will wait a tiny moment for further input; otherwise it will execute the action for the shortest keystroke. For example, when having `g` or `gg` mapped to some action, pressing `g` will wait to see whether a second `g` is pressed.
 
 !!! Actions
 
@@ -9703,8 +9714,8 @@ d =
 <div bag="default" command-description="Starts topydo in [[column mode|ColumnUI]]." created="20160622121259619" modified="20160726201931414" revision="0" tags="Command" title="columns" type="text/vnd.tiddlywiki">
 <pre>Starts topydo in [[column mode|ColumnUI]].</pre>
 </div>
-<div bag="default" created="20160625181857366" modified="20171121092242737" revision="0" tags="ColumnUI" title="ColumnShortcuts" type="text/vnd.tiddlywiki">
-<pre>Below you find a list of __default__ keyboard shortcuts that are used in the [[Column UI|ColumnUI]]. Those familiar with the vi editor shouldn't have a hard time to get used to it.
+<div bag="default" created="20160625181857366" modified="20261127143320217" revision="0" tags="ColumnUI" title="ColumnShortcuts" type="text/vnd.tiddlywiki">
+<pre>Below you find a list of __default__ keyboard shortcuts that are used in the [[Column UI|ColumnUI]]. Those familiar with the vi editor shouldn't have a hard time to get used to them.
 
 These shortcuts are [[fully customizable|ColumnKeyMap]] in the [[configuration file|Configuration]].
 
@@ -9754,10 +9765,10 @@ The commandline, activated when pressing `:`, supports the following keys:
 |`Ctrl-a`|Move to the beginning|
 |`Ctrl-e`|Move to the end|
 |`Ctrl-u`|Delete from the cursor to the beginning|
-|`Ctrl-k`|Delete from the cursor up to the end|</pre>
+|`Ctrl-k`|Delete from the cursor to the end|</pre>
 </div>
-<div bag="default" caption="Column UI" created="20160609190513558" modified="20170813123408196" revision="0" summary="A text-based interface with columns and a vim-like navigation" tags="UI" title="ColumnUI" type="text/vnd.tiddlywiki">
-<pre>The column UI is an alternative text-based user interface (TUI) using adjacent [[columns|Column]], each with a customized todo list. You could create a column with all your [[relevant|Relevancy]]  items, one with only overdue items and one column with only [[starred|Starring]] items.
+<div bag="default" caption="Column UI" created="20160609190513558" modified="20261127143006038" revision="0" summary="A text-based interface with columns and a vim-like navigation" tags="UI" title="ColumnUI" type="text/vnd.tiddlywiki">
+<pre>The column UI is an alternative text-based user interface (TUI) using adjacent [[columns|Column]], each with a customized todo list. You can create a column with all your [[relevant|Relevancy]] items, one with only overdue items and one column with only [[starred|Starring]] items.
 
 Navigation between items is easy: just use the arrow keys. There are also (configurable) [[keys|ColumnShortcuts]] to perform certain actions, for example press `x` to mark the currently highlighted item as completed. There is also a [[command line|ColumnUICommandLine]] to enter any topydo [[command|Command]], accessible by pressing `:` (just like vi).
 
@@ -9775,7 +9786,7 @@ pip3 install 'topydo[columns]'
 
 !! Invocation
 
-Use the `columns` subcommand to launch the column UI
+Use the `columns` subcommand to launch the column UI:
 
 ```sh
 topydo columns
@@ -9783,7 +9794,7 @@ topydo columns
 
 !! Usage
 
-Column UI can be [[controlled with the keyboard|ColumnShortcuts]]. Some simple mouse actions are supported as well, such as scrolling or selecting a todo item.
+The column UI can be [[controlled with the keyboard|ColumnShortcuts]]. Some simple mouse actions are supported as well, such as scrolling or selecting a todo item.
 
 !! Note for Windows users
 
@@ -9804,15 +9815,15 @@ You can [[configure|Configuration]] the column UI with the following options:
 &lt;/$set&gt;
 </pre>
 </div>
-<div created="20170813123010917" modified="20171121090838569" title="ColumnUICommandLine">
-<pre>The commandline is shown at the bottom of the screen in [[column mode|ColumnUI]]. The commandline is activated by pressing `:`, like in `vi`.
+<div created="20170813123010917" modified="20261127173910308" title="ColumnUICommandLine">
+<pre>The command line is shown at the bottom of the screen in [[column mode|ColumnUI]]. The command line is activated by pressing `:`, like in `vi`.
 
 !! Key shortcuts
 
 * `Ctrl-a`: move to the beginning.
 * `Ctrl-e`: move to the end.
 * `Ctrl-u`: delete from cursor to the beginning.
-* `Ctrl-k`: delete from cursor until the end.
+* `Ctrl-k`: delete from cursor to the end.
 
 !! Auto completion
 
@@ -9822,25 +9833,11 @@ You can [[configure|Configuration]] the column UI with the following options:
 
 You can enter commands that are applied to the marked items in the columns. These commands must be entered with a `{}` placeholder, which will be substituted with the [[todo IDs|Identifiers]] of the marked items.
 
-First, mark all items with `m`. Then, to set a due date for all those items, enter on the commandline:
+First, mark all items with `m`. Then, to set a due date for all those items, enter on the command line:
 
 ```
 tag {} due tomorrow
 ```</pre>
-</div>
-<div bag="default" created="20160502111531859" modified="20160709095215506" revision="0" tags="" title="ComingSoon" type="text/vnd.tiddlywiki">
-<pre>! topydo
-
-Welcome to the website of topydo, a powerful todo.txt client for the command line.
-
-The website is still being worked on, some navigation has to be put in place. To get started, there is a list of [[commands|Command]] and [[configuration items|Configuration]].
-
-|Github page|https://github.com/topydo/topydo|
-|PyPi|https://pypi.python.org/pypi/topydo|
-
-! Demo
-
-{{Demo1}}</pre>
 </div>
 <div bag="default" created="20160503071901493" modified="20170813110544171" revision="0" title="Command" type="text/vnd.tiddlywiki">
 <pre>topydo has the following set of commands to manage your todo items. Click on a command for more information.
@@ -9853,22 +9850,22 @@ The website is still being worked on, some navigation has to be put in place. To
 &lt;/$list&gt;
 &lt;/table&gt;</pre>
 </div>
-<div bag="default" created="20160627192309652" modified="20160704103650944" revision="0" tags="" title="CommandlineParameters" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160627192309652" modified="20261127143619109" revision="0" tags="" title="CommandlineParameters" type="text/vnd.tiddlywiki">
 <pre>The topydo executable accepts the following flags:
 
 |!Flag|!Description|
 |`-a`|Do not [[archive|Archiving]] on completion|
 |`-C` //&amp;lt;numcolors&amp;gt;//|Override the [[colors|ConfigColors]] configuration setting. Possible values: `0`, `1`, `16` or `256` or `auto`.|
 |`-c` //&amp;lt;path&amp;gt;//|Use a specific [[configuration|Configuration]] file.|
-|`-d` //&amp;lt;path&amp;gt;//|Use another done.txt file than [[configured|ConfigArchiveFilename]] path.|
+|`-d` //&amp;lt;path&amp;gt;//|Use another done.txt file than the [[configured|ConfigArchiveFilename]] path.|
 |`-h`|Print help text.|
 |`-t` //&amp;lt;path&amp;gt;//|Use another todo.txt file than [[configured|ConfigFilename]] path.|
 |`-v`|Print version number and exit.|</pre>
 </div>
-<div bag="default" config-default="0" config-description="Append contexts to child items when adding [[dependencies|Dependencies]] between items" config-group="dep" config-item="append_parent_contexts" config-type="Boolean" created="20160619163252613" modified="20160619183840124" revision="0" tags="Configuration" title="ConfigAppendParentContexts" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="0" config-description="Append contexts to child items when adding [[dependencies|Dependencies]] between items" config-group="dep" config-item="append_parent_contexts" config-type="Boolean" created="20160619163252613" modified="20261127143711705" revision="0" tags="Configuration" title="ConfigAppendParentContexts" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-If enabled, context names are appended to a child todo item when a [[dependency|Dependencies]] is created (with the &lt;&lt;cmd dep&gt;&gt;, &lt;&lt;cmd append&gt;&gt; or &lt;&lt;cmd add&gt;&gt; subcommands.
+If enabled, context names are appended to a child todo item when a [[dependency|Dependencies]] is created (with the &lt;&lt;cmd dep&gt;&gt;, &lt;&lt;cmd append&gt;&gt; or &lt;&lt;cmd add&gt;&gt; subcommands).
 
 ```sh
 topydo add Parent @SomeContext
@@ -9883,10 +9880,10 @@ topydo ls
 
 When a context name is already present in the child todo item, it won't be added again.</pre>
 </div>
-<div bag="default" config-default="0" config-description="Append project names to child items when adding [[dependencies|Dependencies]] between items" config-group="dep" config-item="append_parent_projects" config-type="Boolean" created="20160619162621725" modified="20160619183853527" revision="0" tags="Configuration" title="ConfigAppendParentProjects" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="0" config-description="Append project names to child items when adding [[dependencies|Dependencies]] between items" config-group="dep" config-item="append_parent_projects" config-type="Boolean" created="20160619162621725" modified="20261127143814577" revision="0" tags="Configuration" title="ConfigAppendParentProjects" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-If enabled, project names are appended to a child todo item when a [[dependency|Dependencies]] is created (with the &lt;&lt;cmd dep&gt;&gt;, &lt;&lt;cmd append&gt;&gt; or &lt;&lt;cmd add&gt;&gt; subcommands.
+If enabled, project names are appended to a child todo item when a [[dependency|Dependencies]] is created (with the &lt;&lt;cmd dep&gt;&gt;, &lt;&lt;cmd append&gt;&gt; or &lt;&lt;cmd add&gt;&gt; subcommands).
 
 ```sh
 topydo add Parent +SomeProject
@@ -9913,10 +9910,10 @@ Automatically add the creation date to a todo item that is added with the &lt;&l
 
 The creation date is used to determine the length of a todo item, in case the [[start date|TagStart]] is missing.</pre>
 </div>
-<div bag="default" config-default="1" config-description="Automatically remove vertical whitespace on load" config-group="topydo" config-item="auto_delete_whitespace" config-type="Boolean" created="20190107003932467" modified="20190107004209208" revision="0" tags="Configuration" title="ConfigAutoWhitespace" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="1" config-description="Automatically remove vertical whitespace on load" config-group="topydo" config-item="auto_delete_whitespace" config-type="Boolean" created="20190107003932467" modified="20261127144022653" revision="0" tags="Configuration" title="ConfigAutoWhitespace" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-Automatically remove any line that does not contain a space when loading the todo list. This has the effect of eliminating space left from previously deleted tasks, and any other blank lines in the document.
+Automatically remove any line that does not contain a space when loading the todo list. This has the effect of removing whitespace left behind by previously deleted tasks, and any other blank lines in the document.
 </pre>
 </div>
 <div bag="default" config-default="5" config-description="The number of [[backups|Backups]] to make (0 disables backups)" config-group="topydo" config-item="backup_count" config-type="Integer" created="20160520103135844" modified="20160622123411778" revision="0" tags="Configuration" title="ConfigBackupCount" type="text/vnd.tiddlywiki">
@@ -9924,7 +9921,7 @@ Automatically remove any line that does not contain a space when loading the tod
 
 Sets the number of [[backups|Backups]] to store in the backup file. Set to 0 to disable backups.</pre>
 </div>
-<div bag="default" config-default="1" config-description="Whether topydo should use colors in its output" config-group="topydo" config-item="colors" config-type="Boolean" created="20160518112126080" modified="20160609193139526" revision="0" tags="Configuration" title="ConfigColors" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="1" config-description="Whether topydo should use colors in its output" config-group="topydo" config-item="colors" config-type="Boolean" created="20160518112126080" modified="20261127144044559" revision="0" tags="Configuration" title="ConfigColors" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
 Whether topydo should use colors in its output.
@@ -9939,7 +9936,7 @@ The following values are accepted:
 
 Note that colors will be suppressed when topydo's output is piped to another command (i.e. not connected to a TTY). However, the default in the configuration file can be overridden with topydo's `-C` flag.
 
-For instance, `watch --color topydo ls` wouldn't print colors, but when using `watch --color topydo -C 16 ls`  would.
+For instance, `watch --color topydo ls` wouldn't print colors, but when using `watch --color topydo -C 16 ls` would.
 
 ''Windows'': having this enabled may cause corrupted output on Windows systems (issue &lt;&lt;issue 32&gt;&gt;).</pre>
 </div>
@@ -9980,23 +9977,23 @@ This command is executed to edit todo items with the &lt;&lt;cmd edit&gt;&gt; su
 
 By default, topydo will look for a &lt;&lt;path todo.txt&gt;&gt; file in the current working directory. Set an absolute path in case you wish to use the same &lt;&lt;path todo.txt&gt;&gt; file from any location.</pre>
 </div>
-<div bag="default" config-default="gray" config-description="Background color for focussed items in [[column mode|ColumnUI]]." config-group="colorscheme" config-item="focus_background_color" config-type="[[Color|Colors]]" created="20161216182152737" modified="20161216182309162" revision="0" tags="Configuration" title="ConfigFocusBackgroundColor" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="gray" config-description="Background color for focused items in [[column mode|ColumnUI]]." config-group="colorscheme" config-item="focus_background_color" config-type="[[Color|Colors]]" created="20161216182152737" modified="20261127143049242" revision="0" tags="Configuration" title="ConfigFocusBackgroundColor" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;</pre>
 </div>
 <div bag="default" config-default="h,hide" config-description="List of tags that make a todo item hidden for &lt;&lt;cmd ls&gt;&gt; when it contains at least one such tag." config-group="ls" config-item="hidden_item_tags" config-type="String" created="20161216182616364" modified="20161216182758501" revision="0" tags="Configuration" title="ConfigHiddenItemTags" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;</pre>
 </div>
-<div bag="default" config-default="id,p,ical" config-description="Hide these tags and their values from the &lt;&lt;cmd ls&gt;&gt; output" config-group="ls" config-item="hide_tags" config-type="String" created="20160520103249099" modified="20160603102500914" revision="0" tags="Configuration" title="ConfigHideTags" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="id,p,ical" config-description="Hide these tags and their values from the &lt;&lt;cmd ls&gt;&gt; output" config-group="ls" config-item="hide_tags" config-type="String" created="20160520103249099" modified="20261127144124565" revision="0" tags="Configuration" title="ConfigHideTags" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-Some tags are not interesting, such as housekeeping data for tracking dependencies. By default, tags like that are not shown by &lt;&lt;cmd ls&gt;&gt;.</pre>
+Some tags are not interesting, such as housekeeping data for tracking dependencies. By default, such tags are not shown by &lt;&lt;cmd ls&gt;&gt;.</pre>
 </div>
-<div bag="default" config-default="01234567890abcdefghijklmnopqrstuvwxyz" config-description="A character sequence, used to compose text-based [[identifiers|Identifiers]]." config-group="topydo" config-item="identifier_alphabet" config-type="String" created="20170813115237298" modified="20170813120756611" revision="0" tags="Configuration" title="ConfigIdentifierAlphabet" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="01234567890abcdefghijklmnopqrstuvwxyz" config-description="A character sequence, used to compose text-based [[identifiers|Identifiers]]." config-group="topydo" config-item="identifier_alphabet" config-type="String" created="20170813115237298" modified="20261127144238734" revision="0" tags="Configuration" title="ConfigIdentifierAlphabet" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
 Adjust the alphabet that is used for the text-based [[identifiers|Identifiers]]. For instance, you can opt for IDs without numbers, or for conveniently positioned characters on the base row of the keyboard.
 
-For instance, Dvorak typists may appreciate IDs composed of the following characters:
+Dvorak typists may appreciate IDs composed of the following characters:
 
 ```ini
 [topydo]
@@ -10023,25 +10020,25 @@ Enable this option to include Saturday or Sunday in the [[importance|Importance]
 <div bag="default" config-default="0" config-description="Print the items with an indent of the given amount of spaces" config-group="ls" config-item="indent" config-type="Integer" created="20160520103608219" modified="20160627190906049" revision="0" tags="Configuration" title="ConfigIndent" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;</pre>
 </div>
-<div bag="default" config-default="0" config-description="Automatically sort the file after an operation" config-group="sort" config-item="keep_sorted" config-type="Boolean" created="20160607103002232" modified="20160607103111798" revision="0" tags="Configuration" title="ConfigKeepSorted" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="0" config-description="Automatically sort the file after an operation." config-group="sort" config-item="keep_sorted" config-type="Boolean" created="20160607103002232" modified="20261127144317129" revision="0" tags="Configuration" title="ConfigKeepSorted" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-Automatically sort the file after an operation, such as setting the priority or completing a todo item</pre>
+Automatically sort the file after an operation, such as setting the priority or completing a todo item.</pre>
 </div>
 <div bag="default" config-default="light-cyan" config-description="[[Color|Colors]] in which URLs are printed" config-group="colorscheme" config-item="link_color" config-type="[[Color|Colors]]" created="20160622152124976" modified="20160708183241217" revision="0" tags="Configuration" title="ConfigLinkColor" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
 The [[color|Colors]] that is used to print URLs in &lt;&lt;cmd ls&gt;&gt; or in the [[column UI|ColumnUI]]. An empty value will disable highlighting.</pre>
 </div>
-<div bag="default" config-default="`|%I| %x %{(}p{)} %c %s %k %{due:}d %{t:}t`" config-description="A format string to customize the output of &lt;&lt;cmd ls&gt;&gt;" config-group="ls" config-item="list_format" config-type="String" created="20160525111046937" modified="20160525111241974" revision="0" tags="Configuration" title="ConfigListFormat" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="`|%I| %x %{(}p{)} %c %s %k %{due:}d %{t:}t`" config-description="A format string to customize the output of &lt;&lt;cmd ls&gt;&gt;" config-group="ls" config-item="list_format" config-type="String" created="20160525111046937" modified="20261127144429167" revision="0" tags="Configuration" title="ConfigListFormat" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-This option specifies the [[format|FormatStrings]] that the &lt;&lt;cmd ls&gt;&gt; should print by default. This can be overridden with the command's `-F` flag.</pre>
+This option specifies the [[format|FormatStrings]] that the &lt;&lt;cmd ls&gt;&gt; output should use by default. This can be overridden with the command's `-F` flag.</pre>
 </div>
-<div bag="default" config-default="-1" config-description="The number of todo items that is printed by the &lt;&lt;cmd ls&gt;&gt; subcommand." config-group="ls" config-item="list_limit" config-type="Integer" created="20160525110734829" modified="20160525111019678" revision="0" tags="Configuration" title="ConfigListLimit" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="-1" config-description="The number of todo items that are printed by the &lt;&lt;cmd ls&gt;&gt; subcommand." config-group="ls" config-item="list_limit" config-type="Integer" created="20160525110734829" modified="20261127144737539" revision="0" tags="Configuration" title="ConfigListLimit" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-The number of todo items that is printed by the &lt;&lt;cmd ls&gt;&gt; subcommand. A negative value disables this limit.
+The number of todo items that are printed by the &lt;&lt;cmd ls&gt;&gt; subcommand. A negative value disables this limit.
 
 This value can also be adjusted with the `-n` flag in &lt;&lt;cmd ls&gt;&gt;.</pre>
 </div>
@@ -10053,10 +10050,10 @@ This value can also be adjusted with the `-n` flag in &lt;&lt;cmd ls&gt;&gt;.</p
 
 The [[color|Colors]] that is used to print tags (names and values) in &lt;&lt;cmd ls&gt;&gt; or in the [[column UI|ColumnUI]]. An empty value will disable highlighting.</pre>
 </div>
-<div bag="default" config-default="A:cyan,B:yellow,C:blue" config-description="Map [[colors|Colors]] to priorities" config-group="colorscheme" config-item="priority_colors" config-type="String" created="20160622145911968" modified="20160622152349146" revision="0" tags="Configuration" title="ConfigPriorityColors" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="A:cyan,B:yellow,C:blue" config-description="Map [[colors|Colors]] to priorities" config-group="colorscheme" config-item="priority_colors" config-type="String" created="20160622145911968" modified="20261127144805024" revision="0" tags="Configuration" title="ConfigPriorityColors" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-A comma separated list of mappings from priority to a [[color|Colors]]. Both names and color codes can be used.</pre>
+A comma-separated list of mappings from priority to a [[color|Colors]]. Both names and color codes can be used.</pre>
 </div>
 <div bag="default" config-default="red" config-description="[[Color|Colors]] in which project names are printed" config-group="colorscheme" config-item="project_color" config-type="[[Color|Colors]]" created="20160622151642522" modified="20160708183204592" revision="0" tags="Configuration" title="ConfigProjectColor" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
@@ -10076,12 +10073,12 @@ The [[color|Colors]] that is used to print project names in &lt;&lt;cmd ls&gt;&g
 
 This [[tag|TagStar]] is used to indicate a [[starred|Starring]] item.</pre>
 </div>
-<div bag="default" config-default="`t`" config-description="The tag to use to specify start dates" config-group="tags" config-item="tag_start" config-type="String" created="20160603102559455" modified="20170919102904949" revision="0" tags="Configuration" title="ConfigTagStart" type="text/vnd.tiddlywiki">
+<div bag="default" config-default="`t`" config-description="The tag to use to specify start dates" config-group="tags" config-item="tag_start" config-type="String" created="20160603102559455" modified="20261127144923217" revision="0" tags="Configuration" title="ConfigTagStart" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;config&gt;&gt;
 
-The `t` is a convention around the original [ext[todo.txt CLI|https://github.com/todotxt/todo.txt-cli]], which stands for //threshold//.</pre>
+The `t` tag originates from the original [ext[todo.txt CLI|https://github.com/todotxt/todo.txt-cli]], where it stands for //threshold//.</pre>
 </div>
-<div bag="default" created="20160516144240587" modified="20160627190558538" revision="0" tags="Configuration" title="Configuration" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160516144240587" modified="20261127145052253" revision="0" tags="Configuration" title="Configuration" type="text/vnd.tiddlywiki">
 <pre>\define ini-group()
 
 @@font-family: courier;
@@ -10099,7 +10096,7 @@ topydo can be configured with one or more ini-style configuration files. topydo 
 * &lt;&lt;path topydo.ini&gt;&gt; (in current working directory) (for improved Windows support)
 * A configuration file passed with the `-c` flag
 
-Values in later configuration files override values configured higher in this list.
+Files later in this list override values set in earlier files.
 
 ! Configuration items
 
@@ -10127,7 +10124,7 @@ See [[column key map|ColumnKeyMap]].</pre>
 <div bag="default" created="20160715052623981" modified="20160715052633001" revision="0" tags="TODO" title="Context" type="text/vnd.tiddlywiki">
 <pre></pre>
 </div>
-<div bag="default" created="20160523070711760" modified="20170118103230447" revision="0" tags="" title="Contributing" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160523070711760" modified="20261127145536659" revision="0" tags="" title="Contributing" type="text/vnd.tiddlywiki">
 <pre>If you're reading this, you may have interest in enhancing topydo. Thank you!
 
 Please read the following guidelines to get your enhancement / bug fixes
@@ -10137,17 +10134,12 @@ Note: this is a copy of the original document [[on Github|https://github.com/top
 
 ! General
 
-* Use descriptive commit messages. The post [[How to write a commit message|http://chris.beams.io/posts/git-commit/]] by
-  Chris Beams has some good guidelines.
+* Use descriptive commit messages. The post [[How to write a commit message|http://chris.beams.io/posts/git-commit/]] by Chris Beams has some good guidelines.
 
 ! Coding style
 
-* Please try to adhere to the coding style dictated by `pylint` as much
-  possible. I won't be very picky about long lines, but please try to avoid
-  them.
-* I strongly prefer simple and short functions, doing only one thing. I'll
-  ask you to refactor functions with massive indentation or don't fit
-  otherwise on a screen.
+* Please try to adhere to the coding style dictated by `pylint` as much as possible. I won't be very picky about long lines, but please try to avoid them.
+* I strongly prefer simple and short functions, doing only one thing. I'll ask you to refactor functions with massive indentation, or functions that don't otherwise fit on a screen.
 
 ! Testing
 
@@ -10190,9 +10182,9 @@ exit 0
 Make sure to run `chmod +x .git/hooks/pre-push` to activate the hook.&lt;/div&gt;
 
 * Add tests for your change(s):
-** Bugfixes: add a test case that covers your bugfix, so the bug won't happen ever again.
+** Bugfixes: add a test case that covers your bugfix, so the bug won't ever happen again.
 
-** Features: add test cases that checks various inputs and outputs of your feature. Be creative in trying to break the feature you've just implemented.
+** Features: add test cases that check various inputs and outputs of your feature. Be creative in trying to break the feature you've just implemented.
 
 * Check the test coverage of your contributed code, in particular if you touched code in the topydo.lib or topydo.command packages:&lt;div&gt;
 
@@ -10208,7 +10200,7 @@ coverage html
 
 which will generate annotated files in the &lt;&lt;path htmlcov&gt;&gt; folder. The new code should be marked green (i.e. covered).
   
-When you create a Pull Request, code coverage will be automatically checked and reported by [[Codecov.io|(https://codecov.io/github/topydo/topydo]].
+When you create a Pull Request, code coverage will be automatically checked and reported by [[Codecov.io|https://codecov.io/github/topydo/topydo]].
 &lt;/div&gt;</pre>
 </div>
 <div bag="default" command-description="Deletes the todo item(s) with the given number(s) from the list." created="20160503071702335" modified="20160726201957811" revision="0" tags="Command FilterExpressions" title="del" type="text/vnd.tiddlywiki">
@@ -10277,8 +10269,8 @@ topydo dep ls after 2
 topydo dep dot 2 | dot -Tsvg -o todo.svg
 ```</pre>
 </div>
-<div bag="default" created="20160603104310422" modified="20160627190925152" revision="0" title="Dependencies" type="text/vnd.tiddlywiki">
-<pre>Todo items can have dependencies to other todo items. The idea is that the &quot;child&quot; item(s) should be completed before the &quot;parent&quot; item. Use the &lt;&lt;cmd dep&gt;&gt; subcommand to add dependencies between two items.
+<div bag="default" created="20160603104310422" modified="20261127145711139" revision="0" title="Dependencies" type="text/vnd.tiddlywiki">
+<pre>Todo items can have dependencies on other todo items. The idea is that the &quot;child&quot; item(s) should be completed before the &quot;parent&quot; item. Use the &lt;&lt;cmd dep&gt;&gt; subcommand to add dependencies between two items.
 
 For example, to add a dependency from item 1 to item 2, use this command:
 
@@ -10300,11 +10292,11 @@ When marking a parent item as complete, topydo will check whether there are unco
 
 !!! [[Importance|AverageImportance]]
 
-It affects the [[average  importance|AverageImportance]] calculation for item 2 (it may become more [[important|Importance]] when item 1 is considered important).
+It affects the [[average importance|AverageImportance]] calculation for item 2 (it may become more [[important|Importance]] when item 1 is considered important).
 
 !! Dependency tags
 
-Dependencies are tracked in the &lt;&lt;path todo.txt&gt;&gt; file itself using special tags. These tags use their own number scheme, independent of the normal todo [[identifiers|ConfigIdentifiers]]. The reason is that todo ID's may change when an item completes or changes, or when the &lt;&lt;path todo.txt&gt;&gt; file is sorted, rendering them useless to track dependencies.
+Dependencies are tracked in the &lt;&lt;path todo.txt&gt;&gt; file itself using special tags. These tags use their own number scheme, independent of the normal todo [[identifiers|ConfigIdentifiers]]. The reason is that todo IDs may change when an item completes or changes, or when the &lt;&lt;path todo.txt&gt;&gt; file is sorted, rendering them useless to track dependencies.
 
 Parent todo items get an [[id|TagId]] tag with a numerical value. All child items designate their parent item with a [[p|TagP]] tag, matching the value of the parent's [[id|TagId]] tag.
 
@@ -10345,7 +10337,7 @@ In your &lt;&lt;path todo.txt&gt;&gt; file you will see the following result:
 <div bag="default" created="20160622111237595" depop-name="to" list-before="" modified="20160622112623101" revision="0" tags="DependencyOperator" title="DepOpTo" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;dep_op to 1 2&gt;&gt;</pre>
 </div>
-<div bag="default" command-description="Removes the priority of the given todo item(s)." created="20160503071723408" modified="20160726202056438" revision="0" tags="Command FilterExpressions" title="depri" type="text/vnd.tiddlywiki">
+<div bag="default" command-description="Removes the priority of the given todo item(s)." created="20160503071723408" modified="20261127145756497" revision="0" tags="Command FilterExpressions" title="depri" type="text/vnd.tiddlywiki">
 <pre>Removes the priority of the given todo item(s).
 
 !! Synopsis
@@ -10355,11 +10347,11 @@ depri &lt;NUMBER1&gt; [&lt;NUMBER2&gt; ...]
 depri [-x] -e &lt;EXPRESSION&gt;
 ```
 
-It is also possible to deprioritize items as complete with an [[expression|FilterExpressions]] using
+It is also possible to deprioritize items with an [[expression|FilterExpressions]] using
 the `-e` flag. Use `-x` to also process todo items that are normally invisible
 (with the &lt;&lt;cmd ls&gt;&gt; subcommand).</pre>
 </div>
-<div bag="default" command-description="Marks one or more todo items as complete." created="20160503072027801" modified="20160726202135659" revision="0" tags="Command FilterExpressions" title="do" type="text/vnd.tiddlywiki">
+<div bag="default" command-description="Marks one or more todo items as complete." created="20160503072027801" modified="20261127145916845" revision="0" tags="Command FilterExpressions" title="do" type="text/vnd.tiddlywiki">
 <pre>The `do` subcommand marks one or more todo items as complete.
 
 Synopsis:
@@ -10379,15 +10371,13 @@ required and the subitems are not marked completed.
 In case a completed todo is [[recurring|Recurrence]], a new todo will be added to the list,
 while the corresponding todo item is marked as complete. By default, the new date is calculated
 based on the completion date. If the [[due date|TagDue]] is in the past, today's date
-is used to calculate the new recurrence date. Using `--strict` prevents this,
-then the actual due date of the todo item is used to calculate the new
-recurrence date. Note that a future due date is always used as such to
+is used to calculate the new recurrence date. Using `--strict` prevents this: the actual due date of the todo item is used to calculate the new recurrence date. Note that a future due date is always used as such to
 calculate the new due date.
 
-Use `--date` to set a custom completion date, which can be a [[relative|RelativeDates]] or absolute date (e.g. `topydo do -d yesterday 1`)</pre>
+Use `--date` to set a custom completion date, which can be a [[relative|RelativeDates]] or absolute date (e.g. `topydo do -d yesterday 1`).</pre>
 </div>
-<div bag="default" caption="Dot" created="20161216180807775" modified="20161228134534529" output-description="Prints the items with their dependencies to a graph in Dot format" output-format="`dot`" revision="0" tags="OutputFormat" title="DotOutput" type="text/vnd.tiddlywiki">
-<pre>Todo items can be visualized as a graph, to visualize [[dependencies|Dependencies]]. The graph format is in [ext[Graphviz|http://www.graphviz.org]] Dot format. This allows you to render the todo items as a PNG or SVG. The tool is usually available for your operating system under the name //graphviz//.
+<div bag="default" caption="Dot" created="20161216180807775" modified="20261127150019662" output-description="Prints the items with their dependencies to a graph in Dot format" output-format="`dot`" revision="0" tags="OutputFormat" title="DotOutput" type="text/vnd.tiddlywiki">
+<pre>Todo items can be visualized as a graph showing their [[dependencies|Dependencies]]. The graph uses [ext[Graphviz|http://www.graphviz.org]] Dot format. This allows you to render the todo items as a PNG or SVG. The tool is usually available for your operating system under the name //graphviz//.
 
 For example, you can create a Dot chart with &lt;&lt;cmd ls&gt;&gt;:
 
@@ -10403,28 +10393,7 @@ The background color is the [[progress color|ProgressColors]] of the correspondi
 
 The &lt;&lt;cmd dep&gt;&gt; command is also Dot aware, which allows you to generate a specific dependency tree.</pre>
 </div>
-<div bag="default" created="20160625135840359" draft.of="$:/my/macros/ConfigTable" draft.title="$:/my/macros/ConfigTable" modified="20190107003309761" revision="0" tags="$:/tags/Macro" title="Draft of '$:/my/macros/ConfigTable'" type="text/vnd.tiddlywiki">
-<pre>\define configTable()
-&lt;!-- Set variable 'group' to display a table for that configuration group --&gt;
-&lt;table&gt;
-&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;Default&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;
-
-&lt;$list filter=&quot;[tag[Configuration]field:config-group[$(group)$]sort[config-item]]&quot; variable=&quot;item&quot;&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;$link to=&lt;&lt;item&gt;&gt;&gt;&lt;$transclude tiddler=&lt;&lt;item&gt;&gt; field=&quot;config-item&quot;/&gt;&lt;/$link&gt;&lt;/td&gt;
-&lt;td&gt;&lt;$transclude tiddler=&lt;&lt;item&gt;&gt; field=&quot;config-type&quot;/&gt;&lt;/td&gt;
-&lt;td&gt;&lt;$transclude tiddler=&lt;&lt;item&gt;&gt; field=&quot;config-default&quot;/&gt;&lt;/td&gt;
-&lt;td&gt;&lt;$transclude tiddler=&lt;&lt;item&gt;&gt; field=&quot;config-description&quot;/&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/$list&gt;
-&lt;/table&gt;
-
-\end</pre>
-</div>
-<div bag="default" created="20160715052254901" modified="20160715052254901" revision="0" title="Draft of 'CLI'" type="text/vnd.tiddlywiki">
-<pre></pre>
-</div>
-<div bag="default" command-description="The `edit` subcommand launches a text editor to edit todo items." created="20160503072039997" modified="20170813104546373" revision="0" tags="Command FilterExpressions" title="edit" type="text/vnd.tiddlywiki">
+<div bag="default" command-description="The `edit` subcommand launches a text editor to edit todo items." created="20160503072039997" modified="20261127174105763" revision="0" tags="Command FilterExpressions" title="edit" type="text/vnd.tiddlywiki">
 <pre>The `edit` subcommand launches a text editor to edit todo items.
 
 ```
@@ -10434,12 +10403,12 @@ edit [-E &lt;EDITOR&gt;] -e [-x] [expression]
 edit [-E &lt;EDITOR&gt;] -d
 ```
 
-Without any arguments it will just open the &lt;&lt;path todo.txt&gt;&gt; file. Alternatively it can edit todo item(s) with the given number(s) or edit [[relevant todos|Relevancy]] matching the given [[expression|FilterExpressions]]. It is also possible to open the archive file using `-d`.
+Without any arguments it will just open the &lt;&lt;path todo.txt&gt;&gt; file. Alternatively it can edit todo item(s) with the given number(s) or edit [[relevant todo items|Relevancy]] matching the given [[expression|FilterExpressions]]. It is also possible to open the archive file using `-d`.
 
 * `-e`: Treat the subsequent arguments as an [[expression|FilterExpressions]].
 * `-E`: Editor to start. This can also be used to filter the selected todo items through [[external commands|ExternalCommands]].
-* `-x` : Edit //all// todos matching the expression (i.e. do not filter on [[dependencies|Dependencies]] or relevance).  
-* `-d` : Open the [[archive|Archiving]] file.
+* `-x`: Edit //all// todo items matching the expression (i.e. do not filter on [[dependencies|Dependencies]] or relevance).  
+* `-d`: Open the [[archive|Archiving]] file.
 
 !! Editor selection
 
@@ -10454,10 +10423,10 @@ The `edit` command uses the following lookup mechanism to determine the editor t
 <div bag="default" created="20160622105433051" modified="20160727054126520" revision="0" tags="" title="Escaping" type="text/vnd.tiddlywiki">
 <pre>When using the [[CLI]] in a shell (which is typically the case), please note that `!`, `&lt;` and `&gt;` in some [[filter expressions|FilterExpressions]] have a special meaning (history expansion and redirections). Therefore you should put the arguments between single quotes (as shown above), or escape them: `\!`, `\&lt;` and `\&gt;`. Escaping/quoting is not required in [[prompt mode|PromptMode]] or [[column mode|ColumnUI]].</pre>
 </div>
-<div created="20170813104102589" modified="20170813113031040" title="ExternalCommands">
+<div created="20170813104102589" modified="20261127150337531" title="ExternalCommands">
 <pre>It is possible to pipe all / some todo items through an external command. In fact, this is what you already may be doing with the &lt;&lt;cmd edit&gt;&gt; subcommand: an interactive editor is started, you make your changes, and the changed items are fed back to topydo.
 
-However, there is no strict need to enter an interactive editor. Any command that accepts a filename as a parameter is suitable to be an editor. The filename is the path of &lt;&lt;path todo.txt&gt;&gt; (or &lt;&lt;path done.txt&gt;&gt;) file itself when no todo items were specified, or a path to a temporary file with the selected items.
+However, there is no strict need to enter an interactive editor. Any command that accepts a filename as a parameter is suitable as an editor. The filename is the path of the &lt;&lt;path todo.txt&gt;&gt; (or &lt;&lt;path done.txt&gt;&gt;) file itself when no todo items were specified, or a path to a temporary file with the selected items.
 
 !! Integrate external commands in topydo
 
@@ -10477,11 +10446,11 @@ o = cmd open {}
 
 !! Editor requirements
 
-In order to interact properly with topydo, it must meet these requirements.
+In order to interact properly with topydo, the editor must meet these requirements.
 
 * It must accept a single filename as the last argument.
 * If edits will be made, they must be made in-place, otherwise the changes will not be detected.
-* Make sure that the end result still complies to the [[todo.txt|Format]] format.
+* Make sure that the end result still complies with the [[todo.txt|Format]] format.
 * An exit code unequal to 0 signifies that the edit operation failed. Changes made to the file will not be processed by topydo.
 
 Note that topydo is blocked while the editor command is still running.
@@ -10498,19 +10467,19 @@ Note that topydo is blocked while the editor command is still running.
 
 If you have a useful external editor script, please share it by [ext[submitting an issue|https://github.com/topydo/topydo/issues/new]], and I will add it to the list.</pre>
 </div>
-<div bag="default" created="20160722192346330" modified="20170813103252893" revision="0" tags="" title="Features" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160722192346330" modified="20261127150726370" revision="0" tags="" title="Features" type="text/vnd.tiddlywiki">
 <pre>Feature-wise, the [[todo.txt format|Format]] is quite limited, but can be extended using
 tags. topydo natively supports some of these tags to implement:
 
 * [[Due dates|TagDue]] and [[start dates|TagStart]];
-* Maintain [[dependencies|Dependencies]] between todo items;
-* [[Recurring|Recurrence]] todo items;
+* [[Dependencies|Dependencies]] between todo items;
+* [[Recurring|Recurrence]] todo items.
 
 topydo also offers:
 
-* Fine-grained control on [[sorting|SortExpression]] and [[grouping|GroupExpression]] items;
+* Fine-grained control over the [[sorting|SortExpression]] and [[grouping|GroupExpression]] of items;
 * Customizable output;
-* Some conveniences when [[adding new items|add]] (e.g. adding creation date and use  [[relative dates|RelativeDates]]);
+* Some conveniences when [[adding new items|add]] (e.g. adding creation date and using [[relative dates|RelativeDates]]);
 * Additional output formats to [[iCalendar|iCalOutput]], [[JSON|JSONOutput]] and [[Graphviz Dot|DotOutput]];
 * [[Aliases|Aliases]] for frequently used [[commands|Command]].
 * Text based todo [[identifiers|Identifiers]], which are more stable and convenient than line-based todo identifiers.
@@ -10527,8 +10496,8 @@ Besides, {{UI}}</pre>
 topydo do -e due:today
 ```</pre>
 </div>
-<div bag="default" caption="Show all todo items created today" created="20160723215426305" modified="20160723215626083" revision="0" tags="FilterExpression" title="FilterExpressionCreatedToday" type="text/vnd.tiddlywiki">
-<pre>Show all items created today:
+<div bag="default" caption="Show all todo items created today" created="20160723215426305" modified="20261127150816058" revision="0" tags="FilterExpression" title="FilterExpressionCreatedToday" type="text/vnd.tiddlywiki">
+<pre>Show all todo items created today:
 
 ```
 topydo ls created:today
@@ -10579,7 +10548,7 @@ topydo ls due:&lt;today
 topydo ls (&gt;D)
 ```</pre>
 </div>
-<div bag="default" created="20160503071137194" modified="20160723220515294" revision="0" title="FilterExpressions" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160503071137194" modified="20261127151437424" revision="0" title="FilterExpressions" type="text/vnd.tiddlywiki">
 <pre>Several commands, such as &lt;&lt;cmd ls&gt;&gt;, may operate on filter expressions to only select those todo items matching an expression. These commands are:
 
 &lt;&lt;list-links filter:&quot;[tag[Command]tag[FilterExpressions]]&quot;&gt;&gt;
@@ -10632,23 +10601,23 @@ topydo understands the following operators:
 * `=` - Equals (default)
 * `!` - Not equals
 * `&lt;` - Less than
-* `&lt;=` - Less than or equals to
+* `&lt;=` - Less than or equal to
 * `&gt;` - Greater than
-* `&gt;=` - Greater than or equals to
+* `&gt;=` - Greater than or equal to
 
-Be careful for proper [[escaping|Escaping]] when working with the default [[CLI]] in a shell.
+Be careful about proper [[escaping|Escaping]] when working with the default [[CLI]] in a shell.
 
 !!!  Virtual tags
 
 There are two virtual tags that you can use for filtering, which don't appear in the todo.txt file:
 
-* `created` -- Filter on creation date, e.g. `created:today`
+* `created` -- Filter on creation date, e.g. `created:today`.
 * `completed` -- Filter on completion date. Note that this does not work when items are [[automatically archived|Archiving]], since the archive file is not loaded by topydo.
-* `importance` -- Filter on [[importance|Importance]] field. e.g. `importance:>3`
+* `importance` -- Filter on the [[importance|Importance]] field. e.g. `importance:&gt;3`.
 
 ! Filtering on priority
 
-It's possible to refine results based on priorities in similiar way as with numeric and date tags. All operators listed above are supported. For example to show all todo items with priority &quot;A&quot; enter:
+It's possible to refine results based on priorities in a similar way as with numeric and date tags. All operators listed above are supported. For example to show all todo items with priority &quot;A&quot; enter:
 
 ```
 topydo ls '(=A)'
@@ -10660,22 +10629,22 @@ or just
 topydo ls '(A)'
 ```
 
-Very convenient option is also to show all todo items without priority:
+It is also very convenient to show all todo items without priority:
 
 ```
 topydo ls '(&lt;Z)'
 ```
 	
-Please note that parentheses have special meaning in the shell so you should put the arguments between single quotes or escape them: `\(`, `\)` in the same manner as with operators listed above, unless you're using topydo in [[prompt mode|PromptMode]].
+Please note that parentheses have special meaning in the shell, so you should put the arguments between single quotes or escape them: `\(`, `\)` in the same manner as with operators listed above, unless you're using topydo in [[prompt mode|PromptMode]].
 
 ! Examples
 
 {{FilterExpressionExamples}}</pre>
 </div>
-<div bag="default" created="20160722192717540" modified="20170919102634053" revision="0" tags="" title="Format" type="text/vnd.tiddlywiki">
-<pre>The todo.txt format is [[documented|https://github.com/todotxt/todotxt/blob/master/README.md]] at [[the todo.txt specification repository on Github|https://github.com/todotxt/todotxt/blob/master/README.md]].</pre>
+<div bag="default" created="20160722192717540" modified="20261127151523118" revision="0" tags="" title="Format" type="text/vnd.tiddlywiki">
+<pre>The todo.txt format is [[documented|https://github.com/todotxt/todotxt/blob/master/README.md]] at [[the todo.txt specification repository on GitHub|https://github.com/todotxt/todotxt/blob/master/README.md]].</pre>
 </div>
-<div bag="default" created="20160520103805679" modified="20170813114947291" revision="0" title="FormatStrings" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160520103805679" modified="20261127151615362" revision="0" title="FormatStrings" type="text/vnd.tiddlywiki">
 <pre>The output of &lt;&lt;cmd ls&gt;&gt; can be customized with format strings. A format string contains placeholders that are filled in when an item is printed.
 
 ! Placeholders
@@ -10691,7 +10660,7 @@ Below is a table of placeholders. The format of a placeholder is as follows: `%{
 |`H`|[[Relative|RelativeDates]] dates for creation, due and start date||
 |`i`|[[Todo identifier|ConfigIdentifiers]]|`1`|
 |`I`|Padded [[todo identifier|ConfigIdentifiers]] (three characters wide)|`  1`|
-|`k`|List of tags without [[hidden tags|ConfigHideTags]], `due` and`t` tags, separated by spaces and alphabetically sorted|`star:1 wait:1`|
+|`k`|List of tags without [[hidden tags|ConfigHideTags]], `due` and `t` tags, separated by spaces and alphabetically sorted|`star:1 wait:1`|
 |`K`|List of all tags separated by spaces, alphabetically sorted|`star:1 wait:1 due:2016-05-20`|
 |`n`|Line number of the todo item|`1`|
 |`N`|Padded line number of the todo item|`  1`|
@@ -10712,7 +10681,7 @@ Below is a table of placeholders. The format of a placeholder is as follows: `%{
 
 `%{(}p{)}` expands to `(A)` if a todo item has priority A, or an empty string if no priority is assigned (and not `()`).</pre>
 </div>
-<div bag="default" created="20160619195459410" modified="20160722195816626" revision="0" title="GettingStarted" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160619195459410" modified="20261127174101691" revision="0" title="GettingStarted" type="text/vnd.tiddlywiki">
 <pre>! First steps
 
 # [[Install|Installation]] topydo.
@@ -10761,15 +10730,15 @@ $ topydo tag 1 due 2016-12-25
 
 ! Further steps
 
-* Learn about the [[commands|Command]] to manage your todos;
+* Learn about the [[commands|Command]] to manage your todo items;
 * Get familiar with the [[UIs|UI]] offered by topydo;
 * Learn how to [[configure|Configuration]] topydo.</pre>
 </div>
-<div bag="default" created="20161216174651916" modified="20161216175043221" revision="0" title="Group" type="text/vnd.tiddlywiki">
-<pre>A group is a list of todo items sharing the same property / properties (e.g. the same project). These properties can be specified with a [[group expression|GroupExpression]]. Groups may manifest with the &lt;&lt;cmd ls&gt;&gt; command (using the `-g` flag) or by specifying a group expression in a [[column configuration|ColumnConfiguration]] of the [[Column UI|ColumnUI]].</pre>
+<div bag="default" created="20161216174651916" modified="20261127151710904" revision="0" title="Group" type="text/vnd.tiddlywiki">
+<pre>A group is a list of todo items sharing the same property / properties (e.g. the same project). These properties can be specified with a [[group expression|GroupExpression]]. Groups can be shown with the &lt;&lt;cmd ls&gt;&gt; command (using the `-g` flag) or by specifying a group expression in a [[column configuration|ColumnConfiguration]] of the [[Column UI|ColumnUI]].</pre>
 </div>
-<div bag="default" created="20161216174220609" modified="20161216180722990" revision="0" title="GroupExpression" type="text/vnd.tiddlywiki">
-<pre>[[Group]] expressions have the same format as a [[sort expression|SortExpression]]. They specify how a list of todo items should be split in groups. Grouping can be done with several items at the same time.
+<div bag="default" created="20161216174220609" modified="20261127151732627" revision="0" title="GroupExpression" type="text/vnd.tiddlywiki">
+<pre>[[Group]] expressions have the same format as a [[sort expression|SortExpression]]. They specify how a list of todo items should be split into groups. Grouping can be done with several items at the same time.
 
 &lt;&lt;SortGroupExpression Group&gt;&gt;
 
@@ -10782,8 +10751,8 @@ topydo ls -g project,due
 <div bag="default" command-description="Prints help texts for each subcommand." created="20160503072049294" modified="20160726202233418" revision="0" tags="Command" title="help" type="text/vnd.tiddlywiki">
 <pre>Prints help texts for each [[subcommand|Command]].</pre>
 </div>
-<div bag="default" caption="iCal" created="20160622130807620" modified="20160726193511215" output-description="Prints the (selected) items in iCalendar format" output-format="`ical`" revision="0" tags="OutputFormat" title="iCalOutput" type="text/vnd.tiddlywiki">
-<pre>Output the selected todo items as an iCalendar file (RFC 2445). This requires the additional `icalendar` package from pypi:
+<div bag="default" caption="iCal" created="20160622130807620" modified="20261127172641175" output-description="Prints the (selected) items in iCalendar format" output-format="`ical`" revision="0" tags="OutputFormat" title="iCalOutput" type="text/vnd.tiddlywiki">
+<pre>Output the selected todo items as an iCalendar file (RFC 2445). This requires the additional `icalendar` package from PyPI:
 
 ```
 pip3 install 'topydo[ical]'
@@ -10791,7 +10760,7 @@ pip3 install 'topydo[ical]'
 
 This is not supported with Python 3.2.</pre>
 </div>
-<div bag="default" created="20160629101957561" modified="20170813121308305" revision="0" title="Identifiers" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160629101957561" modified="20261127151950897" revision="0" title="Identifiers" type="text/vnd.tiddlywiki">
 <pre>Identifiers are used to specify one or more todo items when entering a [[command|Command]]. Identifiers default to the line number on which the todo item appears in the &lt;&lt;path todo.txt&gt;&gt; file. The identifier usually is printed in front of each item when using &lt;&lt;cmd ls&gt;&gt; or other subcommands.
 
 In total there are three ways to specify a todo item:
@@ -10805,7 +10774,7 @@ topydo do 1
 and [[auto-archiving]] is set, then //all// items after 1 will shift one line upwards.
 &lt;/div&gt;
 
-* ''Random text string'' -- A &quot;random&quot; text string is generated from the todo's text. When the text changes, the identifier changes. Tags (keys + values) do not influence the identifier. The advantage is that these identifiers are fairly stable, they are less likely to change when operations on other todo items take place. Example identifiers are `xyz` and `abcd`. With default settings, IDs typically have three characters, but when the todo list grows beyond 466 todo items, an ID will consist of four characters. You can [[adjust the alphabet|ConfigIdentifierAlphabet]] of the IDs.
+* ''Random text string'' -- A &quot;random&quot; text string is generated from the todo's text. When the text changes, the identifier changes. Tags (keys + values) do not influence the identifier. The advantage is that these identifiers are fairly stable; they are less likely to change when operations on other todo items take place. Example identifiers are `xyz` and `abcd`. With default settings, IDs typically have three characters, but when the todo list grows beyond 466 todo items, an ID will consist of four characters. You can [[adjust the alphabet|ConfigIdentifierAlphabet]] of the IDs.
 
 * ''Substring'' -- It's also possible to enter a substring that uniquely identifies a todo item. When a substring appears in more than one item, it is considered as an invalid identifier. So you can use it to complete items more naturally:&lt;div&gt;
 
@@ -10818,15 +10787,15 @@ Completed: x 2016-06-29 File my taxes
 
 You can [[configure|ConfigIdentifiers]] whether you'd like to use line numbers or random text strings. Substrings are always possible regardless of this setting.</pre>
 </div>
-<div bag="default" created="20160603103339331" modified="20160619194412153" revision="0" tags="" title="Importance" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160603103339331" modified="20261127152212341" revision="0" tags="" title="Importance" type="text/vnd.tiddlywiki">
 <pre>Importance is a derived field based on the priority, due date and the fact whether a todo item is 'starred'. Those who used the [ext[Toodledo|http://www.toodledo.com/info/help.php?sel=53]] task manager may recognize this. The metric is defined as //2 + P + S + D// where:
 
 * P is the priority (A=3, B=2, C=1, otherwise value 0).
-* S is 1 if the task is [[starred|Starring]]. This is an attribute used within Toodledo to raise extra attention to a certain task, the importance value would be increased by one. You can emulate this in your todo.txt file by adding the `star:1` [[tag|TagStar]] to your item.
+* S is 1 if the task is [[starred|Starring]]. This is an attribute used within Toodledo to draw extra attention to a certain task; the importance value would be increased by one. You can emulate this in your todo.txt file by adding the `star:1` [[tag|TagStar]] to your item.
 * D depends on the [[due date|TagDue]]:
-** 0 there is no due date or more than 14 days ahead in the future;
-** 1 if the due date is within 7 and 14 days;
-** 2 if the due date is within 2 and 7 days;
+** 0 if there is no due date or more than 14 days ahead in the future;
+** 1 if the due date is between 7 and 14 days;
+** 2 if the due date is between 2 and 7 days;
 ** 3 if the due date is tomorrow;
 ** 5 if the due date is today;
 ** 6 if the task is overdue.
@@ -10855,8 +10824,8 @@ alias tx=&quot;t ls -x&quot;
 
 You can proceed with [[configuring|Configuration]] topydo.</pre>
 </div>
-<div bag="default" caption="JSON" created="20160622130735166" modified="20160622135423759" output-description="Prints the (selected) items as a JSON array" output-format="`json`" revision="0" tags="OutputFormat" title="JSONOutput" type="text/vnd.tiddlywiki">
-<pre>In this output format, todo items are printed in JSON format (Javascript Object Notation).
+<div bag="default" caption="JSON" created="20160622130735166" modified="20261127152257714" output-description="Prints the (selected) items as a JSON array" output-format="`json`" revision="0" tags="OutputFormat" title="JSONOutput" type="text/vnd.tiddlywiki">
+<pre>In this output format, todo items are printed in JSON (JavaScript Object Notation).
 It is an array of dictionaries, where each dictionary represents a single todo item.
 
 ```javascript
@@ -10906,13 +10875,13 @@ for line in lines:
 for url in urls:
     process = subprocess.Popen([BROWSER, url])</pre>
 </div>
-<div bag="default" created="20160722193556749" modified="20170919102517251" revision="0" tags="" title="Links" type="text/vnd.tiddlywiki">
-<pre>* [[Github project page|https://github.com/topydo/topydo]]
-* [[topydo at pypi|https://pypi.python.org/pypi/topydo]]
+<div bag="default" created="20160722193556749" modified="20261127172623619" revision="0" tags="" title="Links" type="text/vnd.tiddlywiki">
+<pre>* [[GitHub project page|https://github.com/topydo/topydo]]
+* [[topydo at PyPI|https://pypi.python.org/pypi/topydo]]
 * [[Original todo.txt CLI|https://github.com/todotxt/todo.txt-cli]] by Gina Trapani
-* [[todo.txt specification repository|https://github.com/todotxt/todotxt|]]</pre>
+* [[todo.txt specification repository|https://github.com/todotxt/todotxt]]</pre>
 </div>
-<div bag="default" command-description="Lists all ([[relevant|Relevancy]]) todo items." created="20160503072057494" modified="20171121091016106" revision="0" tags="Command FilterExpressions" title="ls" type="text/vnd.tiddlywiki">
+<div bag="default" command-description="Lists all ([[relevant|Relevancy]]) todo items." created="20160503072057494" modified="20261127174121835" revision="0" tags="Command FilterExpressions" title="ls" type="text/vnd.tiddlywiki">
 <pre>Lists all ([[relevant|Relevancy]]) todo items.
 
 ```
@@ -10921,11 +10890,11 @@ ls [-x] [-s &lt;sort_expression&gt;] [-g &lt;group_expression&gt;]
 [-i &lt;item numbers&gt;] [-N | -n &lt;integer&gt;] [expression]
 ```
 
-When an [[expression|FilterExpressions]] is given, only the todos matching that expression are shown in the order given by the given [[sort expression|SortExpression]] using the `-s` flag. If no sort expression is given, the [[configured|ConfigSortExpression]] sort expression will be used.
+When an [[expression|FilterExpressions]] is given, only the todo items matching that expression are shown in the order given by the given [[sort expression|SortExpression]] using the `-s` flag. If no sort expression is given, the [[configured|ConfigSortExpression]] sort expression will be used.
 
 Use `-x` to show //all// todo items, i.e. all relevant and irrelevant todo items.
 
-!! Formatting ouptut
+!! Formatting output
 
 Output can be customized by passing a [[format string|FormatStrings]] to the `-F` flag.
 
@@ -10936,7 +10905,7 @@ There are several ways to filter the todo list such that only those items you're
 * [[Filter expressions|FilterExpressions]]
 * `-n &lt;count&gt;` flag: limit the output to the given amount
 * `-N` flag: like `-n`, but the number is determined automatically based on your terminal size. For a correct display, please make sure that the `PS1` environment variable is exported.
-* `-i &lt;id&gt;` flag: limit the output to one particar item with the given [[identifier|ConfigIdentifiers]].
+* `-i &lt;id&gt;` flag: limit the output to one particular item with the given [[identifier|ConfigIdentifiers]].
 
 !! Grouping output
 
@@ -10962,14 +10931,13 @@ Project: B
 <div bag="default" command-description="Prints a sorted list of all projects in the &lt;&lt;path todo.txt&gt;&gt; file." created="20160503072118880" modified="20160726201708843" revision="0" tags="Command" title="lsprj" type="text/vnd.tiddlywiki">
 <pre>Prints a sorted list of all projects in the &lt;&lt;path todo.txt&gt;&gt; file.</pre>
 </div>
-<div command-description="Appends text or modifies tags of one or more todo items." created="20251130095428626" modified="20251130180254723" tags="Command" title="modify">
-<pre>
-```
+<div command-description="Appends text or modifies tags of one or more todo items." created="20251130095428626" modified="20261127152614951" tags="Command" title="modify">
+<pre>```
 modify &lt;TEXT&gt; &lt;NUMBER&gt; [&lt;NUMBER 2&gt; ...]
 
 ```
 
-Appends text to the todo item(s) indicated by number(s).
+Appends text or modifies tags of one or more todo items indicated by number(s).
 
 If the text is a tag, any existing tag of the same name will be removed. For the [[due date|TagDue]] and [[start date|TagStart]] tags, a relative date is converted to an absolute date.</pre>
 </div>
@@ -11000,20 +10968,20 @@ topydo do -d -2d 42
 
 Business days only take Monday - Friday into account.</pre>
 </div>
-<div bag="default" command-description="Postpone todo item(s)." created="20160503072127862" modified="20160726202354039" revision="0" tags="Command FilterExpressions" title="postpone" type="text/vnd.tiddlywiki">
+<div bag="default" command-description="Postpone todo item(s)." created="20160503072127862" modified="20261127152905142" revision="0" tags="Command FilterExpressions" title="postpone" type="text/vnd.tiddlywiki">
 <pre>Postpone the todo item(s) with the given number(s) and the given pattern.
 
 ```
-postpone [-s] &lt;NUMBER&gt; [&lt;NUMBER2&gt; ...] &lt;PATTERN&gt;&quot;
+postpone [-s] &lt;NUMBER&gt; [&lt;NUMBER2&gt; ...] &lt;PATTERN&gt;
 postpone [-x] -e &lt;EXPRESSION&gt;
 ```
 
 Postponing is done by adjusting the [[due date(s)|TagDue]] of the todo(s), and if the `-s`
-flag is given, the [[start date|TagStart]] accordingly.
+flag is given, adjusting the [[start date|TagStart]] accordingly.
 
 It is also possible to postpone items with an expression using
 the `-e` flag. Use `-x` to also process todo items that are normally invisible
-(with the 'ls' subcommand).
+(with the &lt;&lt;cmd ls&gt;&gt; subcommand).
 
 The pattern is a [[relative date|RelativeDates]], but only written in the format `&lt;COUNT&gt;&lt;PERIOD&gt;` where `&lt;COUNT&gt;` is a number and `&lt;PERIOD&gt;` is either `d`, `w`, `m` or `y`, which stands for days, weeks, months and years respectively.
 
@@ -11024,8 +10992,8 @@ The pattern is a [[relative date|RelativeDates]], but only written in the format
 topydo postpone 1 1w
 ```</pre>
 </div>
-<div bag="default" command-description="Sets the priority of todo(s) the given number(s) to the given priority." created="20160503072148788" modified="20221002020806095" revision="0" tags="Command FilterExpressions" title="pri" type="text/vnd.tiddlywiki">
-<pre>Sets the priority of todo(s) the given number(s) to the given priority.
+<div bag="default" command-description="Sets the priority of todo(s) with the given number(s) to the given priority." created="20160503072148788" modified="20261127153020621" revision="0" tags="Command FilterExpressions" title="pri" type="text/vnd.tiddlywiki">
+<pre>Sets the priority of todo(s) with the given number(s) to the given priority.
 
 ```
 pri [-d] &lt;NUMBER1&gt; [&lt;NUMBER2&gt; ...] &lt;PRIORITY&gt;
@@ -11034,10 +11002,10 @@ pri [-d] [-x] -e &lt;EXPRESSION&gt;
 
 A priority can be given as a single character (case insensitive), where //A// is the highest priority. Use the &lt;&lt;cmd depri&gt;&gt; subcommand to remove a priority from an item.
 
-Use the -d flag to remove the priority. It is also possible to prioritize items with an [[expression|FilterExpressions]] using the `-e` flag. Use `-x` to also process todo items that are normally invisible
+Use the `-d` flag to remove the priority. It is also possible to prioritize items with an [[expression|FilterExpressions]] using the `-e` flag. Use `-x` to also process todo items that are normally invisible
 (with the &lt;&lt;cmd ls&gt;&gt; subcommand).</pre>
 </div>
-<div bag="default" created="20160520104203726" modified="20170719122249225" revision="0" title="ProgressColors" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160520104203726" modified="20261127153217164" revision="0" title="ProgressColors" type="text/vnd.tiddlywiki">
 <pre>Progress colors show how a todo item is progressing. It starts as green, turns into yellow and as the due date approaches it will turn into red. When a todo item is red, it means that it is overdue. Todo items without a due date won't have a color since no progress can be tracked.
 
 These colors are chosen relative to the [[length|TodoLength]] of a todo item. Considering two todo items that are due tomorrow, the item that started three months ago will have a &quot;more urgent&quot; color (i.e. more towards red) than the one that started only three days ago.
@@ -11060,25 +11028,25 @@ Only the [[colors|ConfigColors]] option affects the progress colors. When topydo
 
 # The length of the todo item is calculated:
 #* ''If the todo item [[recurs|Recurrence]]'' and has a [[due date|TagDue]] (but no [[start date|TagStart]]), then the length is determined using the recurrence pattern (e.g. `4w`).
-#* If the todo item does ''not recur'', then the normal [[todo length|TodoLength]] is calculated. However, when this results in length of 0 days, it is artificially increased to 1 day (0 days is no length and no progress to be shown).
+#* If the todo item does ''not recur'', then the normal [[todo length|TodoLength]] is calculated. However, when this results in a length of 0 days, it is artificially increased to 1 day (0 days is no length and no progress to be shown).
 #* When the length can not be determined with recurrence or using the [[default calculation|TodoLength]], a length of 14 days is assumed.
 
 # When the length is known, then the start position can be determined given a due date.
 
-# Next, calculate where today is positioned relative to the start and end date. It will turn green when a todo item has been completed, or today is on or before the start date. At the other side of the color spectrum is red, which occurs when a todo item is overdue. When today's date is in between of these dates, an appropriate color in between will be chosen. When 40% of the todo's length has already passed, a color at 40% of the color scale will be chosen.
+# Next, calculate where today is positioned relative to the start and end date. It will turn green when a todo item has been completed, or today is on or before the start date. At the other side of the color spectrum is red, which occurs when a todo item is overdue. When today's date is between these dates, an appropriate color in between will be chosen. When 40% of the todo's length has already passed, a color at 40% of the color scale is used.
 
 In case no progress can be calculated (because the item lacks a due date), its parent items -- items having a [[dependency|Dependencies]] towards it -- are considered. The item will get the color of its most progressed parent. This means that if a parent is overdue, the todo item will also obtain a red color.
 
 Completed todo items will have a gray progress color.</pre>
 </div>
-<div bag="default" created="20160715052614248" modified="20160720100841681" revision="0" tags="TODO" title="Project" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160715052614248" modified="20261127153254140" revision="0" tags="TODO" title="Project" type="text/vnd.tiddlywiki">
 <pre>A project can be considered as a category of todo items. A project is marked with a `+` prefix:
 
 ```
 (C) Put garbage outside +Chore
 ```
 
-By using the `+` prefix you list all the todo items in a certain project:
+By using the `+` prefix, you list all the todo items in a certain project:
 
 ```
 ls +Chore
@@ -11126,8 +11094,8 @@ Use the `exit` subcommand to exit prompt mode and return to your normal shell.
 
 {{AutoCompletion}}</pre>
 </div>
-<div bag="default" created="20160607103938579" modified="20160619193458522" revision="0" title="Recurrence" type="text/vnd.tiddlywiki">
-<pre>By adding a `rec` tag to your item, you can automatically create a new instance of it upon completion, due for the specified amount of time.
+<div bag="default" created="20160607103938579" modified="20261127153409170" revision="0" title="Recurrence" type="text/vnd.tiddlywiki">
+<pre>By adding a `rec` tag to your item, you can automatically create a new instance of it upon completion, due after the specified amount of time.
 
 There are two modes of operation:
 
@@ -11152,16 +11120,16 @@ An example with strict recurrence is as follows:
 
 `Pay rent due:2015-09-01 rec:+1m`
 
-Which creates a new instance for every first day of the month.</pre>
+This creates a new instance for the first day of every month.</pre>
 </div>
-<div bag="default" created="20160503071522469" modified="20160625184102445" revision="0" title="RelativeDates" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160503071522469" modified="20261127153605229" revision="0" title="RelativeDates" type="text/vnd.tiddlywiki">
 <pre>While the todo.txt file itself only contains absolute dates, you can use relative dates when adding new todo items. The subcommands &lt;&lt;cmd add&gt;&gt;, &lt;&lt;cmd append&gt;&gt;, &lt;&lt;cmd ls&gt;&gt; and &lt;&lt;cmd postpone&gt;&gt; understand relative dates, and will substitute those with an absolute date in //YYYY-MM-DD// format.
 
 There are three categories of relative dates that topydo understands:
 
-* A [[period|Period]] specification (e.g. `1d`, `26w` or `6m`.
+* A [[period|Period]] specification (e.g. `1d`, `26w` or `6m`).
 * `today`, `tomorrow` or `yesterday`
-* Week days (Monday, Tuesday, ...) including their abbreviations. This will turn into the date of the first day matching this day of the week. For example:&lt;div&gt;
+* Weekdays (Monday, Tuesday, ...) including their abbreviations. This will turn into the date of the first day matching this day of the week. For example:&lt;div&gt;
 
 ```
 Buy groceries due:sat
@@ -11174,18 +11142,18 @@ For example, to add a todo item that is to be done this Friday, you can enter th
 
 `topydo add &quot;Finish report due:fri&quot;`
 
-In your &lt;&lt;path todo.txt&gt;&gt; file you'll see `fri` replaced by the absolute date of upcoming Friday. Note that when you'd enter such item on a Friday, then the date of Friday next week is used.
+In your &lt;&lt;path todo.txt&gt;&gt; file you'll see `fri` replaced by the absolute date of the upcoming Friday. Note that when you'd enter such an item on a Friday, then the date of Friday next week is used.
 
 The last two categories of relative dates do not apply to specifying [[recurrence|Recurrence]] patterns using the `rec` tag.</pre>
 </div>
-<div bag="default" created="20160619183102696" modified="20160619183558727" revision="0" tags="" title="Relevancy" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160619183102696" modified="20261127153645305" revision="0" tags="" title="Relevancy" type="text/vnd.tiddlywiki">
 <pre>A todo item is relevant if:
 
-* has not yet been completed;
+* it has not yet been completed;
 * it has not started yet; and
 * there are no items [[depending|Dependencies]] on this item;</pre>
 </div>
-<div bag="default" command-description="Reverts the last command." created="20160503072213404" modified="20170813113800742" revision="0" tags="Command" title="revert" type="text/vnd.tiddlywiki">
+<div bag="default" command-description="Reverts the last command." created="20160503072213404" modified="20261127153751686" revision="0" tags="Command" title="revert" type="text/vnd.tiddlywiki">
 <pre>You can revert commands with this subcommand.
 
 ```
@@ -11198,7 +11166,7 @@ When no argument is given, `revert` will revert the last command that performed 
 
 You can retrieve a numbered list of all commands when running `revert ls`. To actually revert a command, replace `NUM` with the number of the command.
 
-topydo searches for a proper [[backup|Backups]] in the backup file relative to the &lt;&lt;path todo.txt&gt;&gt; file (typically &lt;&lt;path .todo.bak&gt;&gt; in the same directory as &lt;&lt;path todo.txt&gt;&gt;). It won't do anything if no backups were saved or it couldn't a find backup that corresponds to the current state of the &lt;&lt;path todo.txt&gt;&gt; file.
+topydo searches for a proper [[backup|Backups]] in the backup file relative to the &lt;&lt;path todo.txt&gt;&gt; file (typically &lt;&lt;path .todo.bak&gt;&gt; in the same directory as &lt;&lt;path todo.txt&gt;&gt;). It won't do anything if no backups were saved or it couldn't find a backup that corresponds to the current state of the &lt;&lt;path todo.txt&gt;&gt; file.
 
 The number of revisions can be configured with the [[backup_count|ConfigBackupCount]] configuration option.</pre>
 </div>
@@ -11214,7 +11182,7 @@ sort [sort-expression]
 
 If no expression is given, then the relevant expression is chosen from the [[configuration|ConfigSortExpression]].</pre>
 </div>
-<div bag="default" created="20160603104321972" modified="20161216175607850" revision="0" title="SortExpression" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160603104321972" modified="20261128175906462" revision="0" title="SortExpression" type="text/vnd.tiddlywiki">
 <pre>A sort expression specifies how the todo items should be sorted. It is used by the subcommands &lt;&lt;cmd sort&gt;&gt; and &lt;&lt;cmd ls&gt;&gt;. It can also be written in the [[configuration|Configuration]] with [[sort_expression|ConfigSortExpression]].
 
 &lt;&lt;SortGroupExpression Sort&gt;&gt;
@@ -11227,16 +11195,16 @@ This is the default sort expression in topydo:
 desc:importance,due,desc:priority
 ```
 
-Written out in full it means:
+Written out in full, it means:
 
-* Descending sort by [[importance|Importance]];
-* Then ascending sort by due date (note that `due` refers to a tag name used for due dates)
-* Finally, a descending sort by priority.</pre>
+* Sorted descending by [[importance|Importance]];
+* then an ascending sort by due date (note that `due` refers to a tag name used for due dates);
+* finally, a descending sort by priority.</pre>
 </div>
-<div bag="default" created="20161216175212769" modified="20161216175812723" revision="0" tags="$:/tags/Macro" title="SortGroupExpression" type="text/vnd.tiddlywiki">
+<div bag="default" created="20161216175212769" modified="20261128180209686" revision="0" tags="$:/tags/Macro" title="SortGroupExpression" type="text/vnd.tiddlywiki">
 <pre>\define SortGroupExpression(verb)
 
-The expression is a comma separated list of attributes. The list is evaluated in order, which means that the first attribute takes higher precedence, then the second, etc.
+The expression is a comma-separated list of attributes. The list is evaluated in order, which means that the first attribute takes higher precedence, then the second, etc.
 
 The following attributes are supported:
 
@@ -11248,26 +11216,26 @@ The following attributes are supported:
 * `importance-avg` - $verb$ by importance, also taking the importance of parent items into account when there are [[dependencies|Dependencies]].
 * `length` - $verb$ by [[length|TodoLength]].
 * `project` - $verb$ by project.
-* //tag// - $verb$ by tag value of the given tag. Todo items without such tag obtain the lowest sort order. A common use case is to specify &lt;$link to=TagDue&gt;`due`&lt;/$link&gt; to sort by due date.
+* //tag// - $verb$ by tag value of the given tag. Todo items without such a tag get the lowest sort position. A common use case is to specify &lt;$link to=TagDue&gt;`due`&lt;/$link&gt; so that items are sorted by due date.
 * `text` - $verb$ by text (raw line in the &lt;&lt;path todo.txt&gt;&gt; file with tags stripped out).
 
-Each attribute can optionally be prefixed with `asc:` and `desc:` to specify ascending or descending sort respectively. If not specified, ascending sort is assumed.
+Each attribute can optionally be prefixed with `asc:` or `desc:` to specify ascending or descending sort. If not specified, ascending sort is assumed.
 
 \end</pre>
 </div>
-<div bag="default" created="20160603103248970" modified="20160627191553997" revision="0" title="Starring" type="text/vnd.tiddlywiki">
-<pre>A todo item can be marked with a 'star'. In a &lt;&lt;path todo.txt&gt;&gt; this is merely implemented as a [[tag|Tag]]:
+<div bag="default" created="20160603103248970" modified="20261128180353270" revision="0" title="Starring" type="text/vnd.tiddlywiki">
+<pre>A todo item can be marked with a &quot;star&quot;. In a &lt;&lt;path todo.txt&gt;&gt; file, this is simply implemented as a [[tag|Tag]]:
 
 ```
 (C) 2016-06-27 A starred item star:1
 ```
 
-A star gives more [[importance|Importance]] to a todo item. Also it is possible to cherry-pick a number of items for a dedicated [[column|Column]] in the [[column UI|ColumnUI]], by using the [[filter expression|FilterExpressions]] `star:1`.
+A star gives more [[importance|Importance]] to a todo item. It is also possible to cherry-pick a number of items for a dedicated [[column|Column]] in the [[column UI|ColumnUI]] by using the [[filter expression|FilterExpressions]] `star:1`.
 
 It is possible to customize the [[tag name|TagStar]] to use for starring.</pre>
 </div>
-<div bag="default" created="20160619190651937" modified="20160622113152194" revision="0" title="Tag" type="text/vnd.tiddlywiki">
-<pre>A tag is a special piece of information on a line of a todo item in a &lt;&lt;path todo.txt&gt;&gt; file. Use the &lt;&lt;cmd tag&gt;&gt; subcommand to add or remove tags from items.
+<div bag="default" created="20160619190651937" modified="20261128180534474" revision="0" title="Tag" type="text/vnd.tiddlywiki">
+<pre>A tag is a special piece of information on the line of a todo item in a &lt;&lt;path todo.txt&gt;&gt; file. Use the &lt;&lt;cmd tag&gt;&gt; subcommand to add or remove tags from items.
 
 !! Syntax
 
@@ -11275,7 +11243,7 @@ A tag is denoted as a key-value pair, separated by a colon: `key:value`.
 
 !! Special tags
 
-topydo uses a number of tags to provide all functionality. All tags are optional.
+topydo uses a number of tags to provide all of its functionality. All tags are optional.
 
 &lt;table&gt;
 &lt;tr&gt;&lt;th&gt;Tag&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th&gt;Override with&lt;/th&gt;&lt;/tr&gt;
@@ -11284,7 +11252,7 @@ topydo uses a number of tags to provide all functionality. All tags are optional
 &lt;/$list&gt;
 &lt;/table&gt;</pre>
 </div>
-<div bag="default" command-description="Add or remove [[tags|Tag]] from items." created="20160503072234499" modified="20170115122406617" revision="0" tags="Command" title="tag" type="text/vnd.tiddlywiki">
+<div bag="default" command-description="Adds or removes [[tags|Tag]] from items." created="20160503072234499" modified="20261128180722811" revision="0" tags="Command" title="tag" type="text/vnd.tiddlywiki">
 <pre>With `tag` you can add or remove [[tags|Tag]] from items.
 
 Synopsis:
@@ -11293,7 +11261,7 @@ Synopsis:
 tag [-a] [-f] [-r] &lt;NUMBER&gt; &lt;tag&gt; [&lt;value&gt;]
 ```
 
-Sets the given tag to the given todo number with the given value. If the value is omitted, the tag is removed from the todo item.
+Sets the specified tag, with the given value, on the todo item with the given number. If the value is omitted, the tag is removed from the todo item.
 
 By default, when the given tag name already exists, its value will be overwritten by the new value, unless `-a` is given (which will force adding the tag).
 
@@ -11321,17 +11289,17 @@ The name of the tag can be overridden with {{!!tag-config}}.</pre>
 
 The name of the tag can be overridden with {{!!tag-config}}.</pre>
 </div>
-<div bag="default" created="20160619191031092" modified="20160619193910396" revision="0" tag-config="[[tag_start|ConfigTagStart]]" tag-description="Start date (''t''hreshold)" tag-name="t" tags="Tag" title="TagStart" type="text/vnd.tiddlywiki">
+<div bag="default" created="20160619191031092" modified="20261127172238257" revision="0" tag-config="[[tag_start|ConfigTagStart]]" tag-description="Start date (''t''hreshold)" tag-name="t" tags="Tag" title="TagStart" type="text/vnd.tiddlywiki">
 <pre>The `t` tag gives a start date to an item (also called a ''t''hreshold, hence the ``t``):
 
 ```
 (C) Starting next century t:2100-01-01
 ```
 
-The name of the tag can be overridden by {{!!tag-config}}.</pre>
+The name of the tag can be overridden with {{!!tag-config}}.</pre>
 </div>
-<div bag="default" caption="Plain text" created="20160622130848025" modified="20161228134800186" output-description="Default output in plain text" output-format="//(default)//" revision="0" tags="OutputFormat" title="TextOutput" type="text/vnd.tiddlywiki">
-<pre>Default plain text output, possibly decorated by colors (if [[enabled|ConfigColors]]).</pre>
+<div bag="default" caption="Plain text" created="20160622130848025" modified="20261128180948317" output-description="Default output in plain text" output-format="//(default)//" revision="0" tags="OutputFormat" title="TextOutput" type="text/vnd.tiddlywiki">
+<pre>Default plain text output, possibly with colors applied (if [[enabled|ConfigColors]]).</pre>
 </div>
 <div color="#ff0000" created="20170813104127924" modified="20170813104127924" title="TODO">
 <pre></pre>
@@ -11397,8 +11365,8 @@ The name of the tag can be overridden by {{!!tag-config}}.</pre>
 &lt;/svg&gt;
 </pre>
 </div>
-<div bag="default" created="20160609184532607" modified="20160619193800116" revision="0" title="TodoLength" type="text/vnd.tiddlywiki">
-<pre>A todo item has a length if it has a [[due date|TagDue]] and it either has a [[start date|TagStart]] or a creation date. When there is not enough information available to calculate the length, it is assumed to be 0 days.</pre>
+<div bag="default" created="20160609184532607" modified="20261127172330714" revision="0" title="TodoLength" type="text/vnd.tiddlywiki">
+<pre>A todo item has a length if it has a [[due date|TagDue]] and it either has a [[start date|TagStart]] or a creation date. When there is not enough information available to calculate the length, the length is assumed to be 0 days.</pre>
 </div>
 <div bag="default" created="20160622110006575" modified="20160715052512458" revision="0" title="UI" type="text/vnd.tiddlywiki">
 <pre>topydo comes with these user interfaces (UI):
