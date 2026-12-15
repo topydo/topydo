@@ -170,8 +170,8 @@ class ChangeSet(object):
         label attributes to appropriate data from it.
         """
         if not p_timestamp:
-            # Only the latest backup may match: an older match means the todo
-            # file changed outside topydo since then.
+            # Only the latest backup may match: otherwise the todo file
+            # changed since that backup was saved.
             change_hash = hash_todolist(p_todolist)
             index = self._get_index()
             if not index or index[0][1] != change_hash:
