@@ -132,6 +132,28 @@ class RevertCommandTest(CommandTest):
         self.assertEqual(result, "x {} Foo".format(self.today))
         self.assertEqual(self.todolist.print_todos(), "Bar\nBaz")
 
+    def test_revert_older_backup_match(self):
+        """ Refuse a plain revert when only an older backup matches """
+        backup = BackupSimulator(self.todolist, self.archive, '1', ['add One'])
+        command_executer(AddCommand, ["One"], self.todolist, None, self.out, self.error, None)
+        backup.save(self.todolist)
+        state_after_one = self.todolist.print_todos()
+
+        backup = BackupSimulator(self.todolist, self.archive, '2', ['add Two'])
+        command_executer(AddCommand, ["Two"], self.todolist, None, self.out, self.error, None)
+        backup.save(self.todolist)
+
+        # the todo file went back to an older state, e.g. after an interrupted write
+        self.todolist = TodoList(state_after_one.splitlines())
+        self.output = ""
+
+        revert_command = RevertCommand([], self.todolist, self.out, self.error, None)
+        revert_command.execute()
+
+        self.assertEqual(self.output, "")
+        self.assertEqual(self.errors, "No backup was found for the current state of {}\n".format(config().todotxt()))
+        self.assertEqual(self.todolist.print_todos(), state_after_one)
+
     def test_revert03(self):
         """ Test behavior when no backup is found """
         command = RevertCommand([], self.todolist, self.out, self.error)
