@@ -38,7 +38,7 @@ def is_due_next_monday(p_todo):
     due = p_todo.due_date()
 
     return due and due.weekday() == 0 and today.weekday() >= 4 and \
-        p_todo.days_till_due() <= 3
+        0 < p_todo.days_till_due() <= 3
 
 
 def importance(p_todo, p_ignore_weekend=config().ignore_weekends()):

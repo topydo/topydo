@@ -28,6 +28,10 @@ from .topydo_testcase import TopydoTest
 
 @freeze_time("2015, 11, 06")
 class ImportanceTest(TopydoTest):
+    def test_overdue_monday_gets_no_weekend_bonus(self):
+        todo = Todo("(C) Foo due:2015-11-02")
+        self.assertEqual(importance(todo, True), importance(todo, False))
+
     def test_importance01(self):
         todo = Todo("Foo")
         self.assertEqual(importance(todo), 2)
