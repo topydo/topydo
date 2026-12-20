@@ -858,5 +858,61 @@ Project: None
 """)
         self.assertEqual(self.errors, "")
 
+    @mock.patch('arrow.now')
+    def test_group13(self, mock_arrow):
+        """ Invalid due dates are grouped as written instead of crashing. """
+        mock_arrow.return_value = arrow.utcnow()
+
+        todolist = load_file_to_todolist("test/data/ListCommandGroupTest.txt")
+
+        command = ListCommand(["-g", "due", "test:test_group_invalid_date"], todolist, self.out, self.error)
+        command.execute()
+
+        self.assertFalse(todolist.dirty)
+
+        self.assertEqual(self.output, """\
+due: 2016-02-30
+===============
+|21| Impossible date test:test_group_invalid_date
+
+due: today
+==========
+|22| Valid date test:test_group_invalid_date due:2016-12-06
+
+due: foo
+========
+|20| Not a date test:test_group_invalid_date
+
+due: No value
+=============
+|23| Not a start date test:test_group_invalid_date
+""")
+        self.assertEqual(self.errors, "")
+
+    @mock.patch('arrow.now')
+    def test_group14(self, mock_arrow):
+        """ Invalid start dates are grouped as written instead of crashing. """
+        mock_arrow.return_value = arrow.utcnow()
+
+        todolist = load_file_to_todolist("test/data/ListCommandGroupTest.txt")
+
+        command = ListCommand(["-g", "t", "-s", "text", "test:test_group_invalid_date"], todolist, self.out, self.error)
+        command.execute()
+
+        self.assertFalse(todolist.dirty)
+
+        self.assertEqual(self.output, """\
+t: foo
+======
+|23| Not a start date test:test_group_invalid_date
+
+t: No value
+===========
+|21| Impossible date test:test_group_invalid_date
+|20| Not a date test:test_group_invalid_date
+|22| Valid date test:test_group_invalid_date due:2016-12-06
+""")
+        self.assertEqual(self.errors, "")
+
 if __name__ == '__main__':
     unittest.main()

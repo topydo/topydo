@@ -168,17 +168,22 @@ class Sorter(object):
                     result = 'No value'
 
                     if p_todo.has_tag(p_field):
-                        if p_field == config().tag_due():
-                            result = humanize_date(p_todo.due_date())
-                        elif p_field == config().tag_start():
-                            result = humanize_date(p_todo.start_date())
-                        else:
-                            result = p_todo.tag_value(p_field)
+                        result = p_todo.tag_value(p_field)
 
-                            try:
-                                result = humanize_date(date_string_to_date(result))
-                            except ValueError:
-                                pass
+                        # Values that are not valid dates, like due:foo or
+                        # due:2016-02-30, are grouped as they are written.
+                        try:
+                            if p_field == config().tag_due():
+                                _date = p_todo.due_date()
+                            elif p_field == config().tag_start():
+                                _date = p_todo.start_date()
+                            else:
+                                _date = date_string_to_date(result)
+
+                            if _date:
+                                result = humanize_date(_date)
+                        except ValueError:
+                            pass
 
                     return result
 
