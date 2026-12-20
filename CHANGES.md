@@ -4,6 +4,7 @@
 * Add a 'modify' command.
 * Fix recurrence of tasks with a start date and no due date.
 * Fix strict recurrence when there is only a start date.
+* Fix a crash when grouping by a due or start date that is not a valid date.
 
 
 0.15
