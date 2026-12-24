@@ -69,8 +69,15 @@ class AddCommand(WriteCommand):
             return todo_text
 
         todo_text = _preprocess_input_todo(p_todo_text)
+        # Adding an item may resize the text-ID hash table. Keep the IDs
+        # the user saw before the addition for dependency helper tags.
+        previous_ids = None
+        if config().identifiers() == 'text':
+            previous_ids = {uid: self.todolist.todo(uid)
+                            for uid in self.todolist.ids()}
+
         todo = self.todolist.add(todo_text)
-        self.postprocess_input_todo(todo)
+        self.postprocess_input_todo(todo, previous_ids)
 
         if config().auto_creation_date():
             todo.set_creation_date(date.today())

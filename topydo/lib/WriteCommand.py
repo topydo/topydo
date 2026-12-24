@@ -19,7 +19,7 @@ from topydo.lib.TodoListBase import InvalidTodoException
 
 class WriteCommand(Command):
 
-    def postprocess_input_todo(self, p_todo):
+    def postprocess_input_todo(self, p_todo, p_previous_ids=None):
         """
         Post-processes a parsed todo when adding it to the list.
 
@@ -27,6 +27,9 @@ class WriteCommand(Command):
         * Automatically inserts a creation date if not present.
         * Handles more user-friendly dependencies with before:, partof: and
         after: tags
+
+        p_previous_ids maps text IDs from before adding the todo, when
+        available. Other identifiers use the normal lookup.
         """
         def convert_date(p_tag):
             value = p_todo.tag_value(p_tag)
@@ -39,7 +42,10 @@ class WriteCommand(Command):
         def add_dependencies(p_tag):
             for value in p_todo.tag_values(p_tag):
                 try:
-                    dep = self.todolist.todo(value)
+                    dep = (p_previous_ids.get(value)
+                           if p_previous_ids else None)
+                    if dep is None:
+                        dep = self.todolist.todo(value)
 
                     if p_tag == 'after':
                         self.todolist.add_dependency(p_todo, dep)
