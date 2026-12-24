@@ -223,6 +223,36 @@ class AddCommandTest(CommandTest):
         self.assertEqual(self.todolist.todo('8to').source(),
                          "{} Bar id:1".format(self.today))
 
+    def test_add_dependency_across_uid_resize(self):
+        """Dependency helpers refer to the IDs shown before adding the todo."""
+        config("test/data/todolist-uid.conf")
+
+        for tag in ("partof", "before", "after", "parents-of", "children-of"):
+            with self.subTest(tag=tag):
+                todos = TodoList.TodoList(
+                    ["Parent id:1", "Child p:1"]
+                    + ["Filler {}".format(i) for i in range(464)])
+                parent, child = todos.todos()[:2]
+                target = child if tag == "parents-of" else parent
+                old_uid = todos.uid(target)
+                self.assertEqual(todos.max_id_length(), 3)
+
+                command = AddCommand.AddCommand(
+                    ["New task {}:{}".format(tag, old_uid)], todos,
+                    self.out, self.error)
+                command.execute()
+
+                new_todo = todos.todos()[-1]
+                self.assertEqual(todos.max_id_length(), 4)
+                self.assertNotEqual(todos.uid(target), old_uid)
+                if tag == "after":
+                    self.assertIn(new_todo, todos.parents(parent))
+                elif tag == "children-of":
+                    self.assertIn(child, todos.children(new_todo))
+                else:
+                    self.assertIn(new_todo, todos.children(parent))
+                self.assertFalse(new_todo.has_tag(tag))
+
     def test_add_dep09(self):
         """
         The text ID shown after adding and after an 'ls' must be equal.
