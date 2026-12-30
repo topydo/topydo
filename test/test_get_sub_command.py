@@ -20,6 +20,7 @@ from topydo.Commands import get_subcommand
 from topydo.commands.AddCommand import AddCommand
 from topydo.commands.DeleteCommand import DeleteCommand
 from topydo.commands.ListCommand import ListCommand
+from topydo.commands.ListProjectCommand import ListProjectCommand
 from topydo.commands.TagCommand import TagCommand
 from topydo.lib.Config import ConfigError, config
 
@@ -134,6 +135,28 @@ class GetSubcommandTest(TopydoTest):
         real_cmd, final_args = get_subcommand(['help', 'nonexisting'])
         self.assertFalse(real_cmd)
         self.assertEqual(final_args, ['help', 'nonexisting'])
+
+    def test_help_default_alias(self):
+        real_cmd, final_args = get_subcommand(['help', 'listprojects'])
+        self.assertTrue(real_cmd)
+        self.assertTrue(issubclass(real_cmd, ListProjectCommand))
+        self.assertEqual(final_args, ['help'])
+
+    def test_help_alias_with_args(self):
+        """ The arguments of the alias must not get in front of 'help'. """
+        config("test/data/aliases.conf")
+
+        real_cmd, final_args = get_subcommand(['help', 'foo'])
+        self.assertTrue(real_cmd)
+        self.assertTrue(issubclass(real_cmd, DeleteCommand))
+        self.assertEqual(final_args, ['help'])
+
+    def test_help_alias_nonexisting(self):
+        config("test/data/aliases.conf")
+
+        real_cmd, final_args = get_subcommand(['help', 'baz'])
+        self.assertFalse(real_cmd)
+        self.assertEqual(final_args, ['help', 'baz'])
 
 if __name__ == '__main__':
     unittest.main()
