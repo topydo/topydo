@@ -54,9 +54,10 @@ def get_subcommand(p_args):
     If args is an empty list, then the Command that corresponds with the
     default command specified in the configuration will be returned.
 
-    If the first argument is 'help' and the second a valid subcommand, the
-    help text this function returns the Command instance of that subcommand
-    with a single argument 'help' (every Command has a help text).
+    If the first argument is 'help' and the second a valid subcommand or an
+    alias of one, the help text this function returns the Command instance of
+    that subcommand with a single argument 'help' (every Command has a help
+    text).
 
     If no valid command could be found, the subcommand part of the tuple
     is None.
@@ -85,6 +86,17 @@ def get_subcommand(p_args):
 
         return args
 
+    def lookup_alias(p_alias):
+        """
+        Returns a tuple (subcommand, args) with the definition of an alias.
+        """
+        try:
+            real_subcommand, alias_args = alias_map[p_alias]
+        except ValueError as ve:
+            raise ConfigError(alias_map[p_alias]) from ve
+
+        return (real_subcommand, alias_args)
+
     def resolve_alias(p_alias, p_args):
         """
         Resolves a subcommand alias and returns a tuple (Command, args).
@@ -92,10 +104,7 @@ def get_subcommand(p_args):
         If alias resolves to non-existent command, main help message is
         returned.
         """
-        try:
-            real_subcommand, alias_args = alias_map[p_alias]
-        except ValueError as ve:
-            raise ConfigError(alias_map[p_alias]) from ve
+        real_subcommand, alias_args = lookup_alias(p_alias)
 
         try:
             result = import_subcommand(real_subcommand)
@@ -120,9 +129,12 @@ def get_subcommand(p_args):
             try:
                 subcommand = args[1]
 
+                if subcommand in alias_map:
+                    subcommand, _ = lookup_alias(subcommand)
+
                 if subcommand in SUBCOMMAND_MAP:
-                    args = [subcommand, 'help']
-                    return get_subcommand(args)
+                    result = import_subcommand(subcommand)
+                    args = ['help']
             except IndexError:
                 # will result in empty result
                 pass
