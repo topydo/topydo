@@ -18,8 +18,9 @@
 This module deals with todo.txt files.
 """
 
-import codecs
-import os.path
+import os
+import shutil
+import tempfile
 
 
 class TodoFile(object):
@@ -50,11 +51,27 @@ class TodoFile(object):
         to the file.
         """
 
-        with open(self.path, 'w', encoding="utf-8") as todofile:
-            if isinstance(p_todos, list):
-                for todo in p_todos:
-                    todofile.write(str(todo))
-            else:
-                todofile.write(p_todos)
+        # Follow symlinks and keep the temporary file on the same filesystem.
+        target = os.path.realpath(self.path)
+        if os.path.exists(target) and not os.access(target, os.W_OK):
+            raise PermissionError(target)
 
-            todofile.write("\n")
+        output = tempfile.NamedTemporaryFile(
+            mode='w', encoding='utf-8', dir=os.path.dirname(target), delete=False)
+        try:
+            with output:
+                if isinstance(p_todos, list):
+                    for todo in p_todos:
+                        output.write(str(todo))
+                else:
+                    output.write(p_todos)
+                output.write("\n")
+                output.flush()
+                os.fsync(output.fileno())
+
+            if os.path.exists(target):
+                shutil.copymode(target, output.name)
+            os.replace(output.name, target)
+        finally:
+            if os.path.exists(output.name):
+                os.unlink(output.name)
