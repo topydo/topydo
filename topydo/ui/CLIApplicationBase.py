@@ -33,6 +33,7 @@ GENERIC_HELP="""Available commands:
 
 * add
 * append (app)
+* archive
 * del (rm)
 * dep
 * depri
@@ -246,7 +247,31 @@ class CLIApplicationBase(object):
                                    in ('revert', ) + READ_ONLY_COMMANDS)
         return p_command.name() in read_only_commands
 
+    def _reset_archive_hooks(self, p_active=False, p_abort=False):
+        """
+        Manage deferred manual-archive hooks across _backup(), _execute(),
+        and _post_execute().
+
+        When active, self.todolist._archive_hooks is a list of
+        (on_commit, on_error, on_abort) callables. Setting it to None signals
+        that CLIApplicationBase will not flush todo.txt (direct API calls).
+        """
+        if self.todolist is None:
+            return
+        hooks = getattr(self.todolist, '_archive_hooks', None)
+        if p_abort and hooks:
+            for _, _, on_abort in hooks:
+                if on_abort:
+                    on_abort()
+        self.todolist._archive_hooks = [] if p_active else None
+
     def _backup(self, p_command, p_args=None, p_label=None):
+        self._reset_archive_hooks(p_active=True, p_abort=True)
+        # A manual archive validates files before opening the backup.
+        if p_command and p_command.name() == 'archive':
+            self.backup = None
+            return
+
         if config().backup_count() > 0 and p_command and not CLIApplicationBase.is_read_only(p_command):
             p_args = p_args if p_args else []
             call = [p_command.name()] + p_args
@@ -273,6 +298,7 @@ class CLIApplicationBase(object):
             self._post_archive_action = command.execute_post_archive_actions
             return True
 
+        self._reset_archive_hooks(p_abort=True)
         return False
 
     def _post_execute(self):
@@ -281,11 +307,13 @@ class CLIApplicationBase(object):
         completed. It will do some maintenance and write out the final result
         to the todo.txt file.
         """
+        hooks = getattr(self.todolist, '_archive_hooks', None) or []
+        self._reset_archive_hooks()
 
         if self.todolist.dirty:
-            # do not archive when the value of the filename is an empty string
-            # (i.e. explicitly left empty in the configuration
-            if self.do_archive and config().archive():
+            archive_handled = getattr(self.todolist, 'archive_handled', False)
+            # Do not archive a second time after an explicit move or its undo.
+            if self.do_archive and config().archive() and not archive_handled:
                 self._archive()
             elif config().archive() and self.backup:
                 archive = _retrieve_archive()[0]
@@ -293,15 +321,32 @@ class CLIApplicationBase(object):
 
             self._post_archive_action()
 
-            if config().keep_sorted():
+            if config().keep_sorted() and not archive_handled:
                 from topydo.commands.SortCommand import SortCommand
                 self._execute(SortCommand, [])
+                self._reset_archive_hooks()
 
             if self.backup:
                 self.backup.save(self.todolist)
 
-            self.todofile.write(self.todolist.print_todos())
+            try:
+                self.todofile.write(self.todolist.print_todos())
+            except BaseException as exc:
+                if archive_handled:
+                    self.todolist.archive_handled = False
+                for _, on_error, _ in hooks:
+                    if on_error:
+                        on_error(exc)
+                self.backup = None
+                raise
             self.todolist.dirty = False
+            if archive_handled:
+                self.todolist.archive_handled = False
+
+            self.backup = None
+            for on_commit, _, _ in hooks:
+                if on_commit:
+                    on_commit()
 
         self.backup = None
 

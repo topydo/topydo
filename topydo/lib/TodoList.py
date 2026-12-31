@@ -61,6 +61,7 @@ class TodoList(TodoListBase):
         Should be given a list of strings, each element a single todo string.
         The string will be parsed.
         """
+        self.archive_handled = False
         self._initialized = False  # whether dependency information was
                                    # initialized
 
@@ -70,6 +71,14 @@ class TodoList(TodoListBase):
         self._depgraph = None
 
         super().__init__(p_todostrings)
+
+    def erase(self):
+        """ Erases all todos and resets cached dependency state. """
+        super().erase()
+        self._initialized = False
+        self._tododict = {}
+        self._parentdict = {}
+        self._depgraph = None
 
     @_needs_dependencies
     def todo_by_dep_id(self, p_dep_id):
