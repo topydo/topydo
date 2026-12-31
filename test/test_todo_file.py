@@ -14,13 +14,35 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+import errno
+import os
+import tempfile
 import unittest
+
+from topydo.lib.TodoFile import TodoFile
 
 from .facilities import load_file
 from .topydo_testcase import TopydoTest
 
 
 class TodoFileTest(TopydoTest):
+    def test_failed_write_keeps_previous_tasks(self):
+        class FailedTask:
+            def __str__(self):
+                raise OSError(errno.ENOSPC, 'No space left on device')
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, 'todo.txt')
+            tasks = TodoFile(path)
+            tasks.write('original')
+            with self.assertRaises(OSError):
+                tasks.write(['partial', FailedTask()])
+
+            self.assertEqual(tasks.read(), ['original\n'])
+            self.assertEqual(os.listdir(directory), ['todo.txt'])
+            tasks.write(['new\n', 'tasks'])
+            self.assertEqual(tasks.read(), ['new\n', 'tasks\n'])
+
     def test_empty_file(self):
         todofile = load_file('test/data/TodoFileTest1.txt')
 
