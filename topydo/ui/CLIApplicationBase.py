@@ -329,6 +329,8 @@ class CLIApplicationBase(object):
             if self.backup:
                 self.backup.save(self.todolist)
 
+            # Write todo.txt before committing deferred manual-undo hooks so a
+            # failed todo write cannot lose archived items or the backup.
             try:
                 self.todofile.write(self.todolist.print_todos())
             except BaseException as exc:

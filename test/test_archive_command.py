@@ -54,6 +54,18 @@ def _patch_todo_write(p_kind):
     return patch.object(TodoFile, "write", fake_write)
 
 
+def _patch_backup_write(p_bytes=None):
+    def fake_write(p_cs):
+        if p_bytes is not None:
+            p_cs.json_file.seek(0)
+            p_cs.json_file.truncate()
+            p_cs.json_file.write(p_bytes)
+            p_cs.json_file.flush()
+        raise OSError(errno.ENOSPC, "Disk full")
+
+    return patch.object(ChangeSet, "_write", fake_write)
+
+
 class ArchiveCommandTest(CommandTest):
     def test_archive(self):
         todolist = load_file_to_todolist("test/data/ArchiveCommandTest.txt")
@@ -85,9 +97,26 @@ class ArchiveCLITest(CommandTest):
         os.chdir(directory.name)
         self.todo = Path("todo.txt")
         self.done = Path("done.txt")
-        self.todo.write_text(TODO_INIT, encoding="utf-8")
-        self.done.write_text(DONE_INIT, encoding="utf-8")
-        Path("test.conf").write_text("[topydo]\n", encoding="utf-8")
+        self.reset_files(p_conf="[topydo]\n")
+
+    def reset_files(
+        self, p_todo=TODO_INIT, p_done=DONE_INIT, p_conf=None,
+        p_unlink=(".todo.bak",),
+    ):
+        for path, data in ((self.todo, p_todo), (self.done, p_done)):
+            if data is None:
+                if path.exists():
+                    path.unlink()
+            elif isinstance(data, bytes):
+                path.write_bytes(data)
+            else:
+                path.write_text(data, encoding="utf-8")
+        if p_conf is not None:
+            Path("test.conf").write_text(p_conf, encoding="utf-8")
+        for name in p_unlink:
+            target = Path(name)
+            if target.exists():
+                target.unlink()
 
     def run_cli(self, *args):
         from topydo.ui.cli.CLI import CLIApplication
@@ -95,11 +124,18 @@ class ArchiveCLITest(CommandTest):
         with patch("sys.argv", ["topydo", "-c", "test.conf", *args]):
             CLIApplication().run()
 
-    def assert_files(self, p_todo, p_done=None, todo_path=None):
+    def run_cli_quiet(self, *args):
+        with patch("sys.stdout"):
+            self.run_cli(*args)
+
+    def assert_files(
+        self, p_todo, p_done=None, todo_path=None, done_path=None
+    ):
         todo = todo_path or self.todo
+        done = done_path or self.done
         self.assertEqual(todo.read_text(encoding="utf-8"), p_todo)
         if p_done is not None:
-            self.assertEqual(self.done.read_text(encoding="utf-8"), p_done)
+            self.assertEqual(done.read_text(encoding="utf-8"), p_done)
 
     def snapshot(self):
         return {p: p.read_bytes() for p in Path.cwd().iterdir() if p.is_file()}
@@ -111,19 +147,27 @@ class ArchiveCLITest(CommandTest):
         ) as exc:
             self.run_cli(*args)
         self.assertEqual(exc.exception.code, 1)
-        self.assertTrue(log.getvalue())
+        out = log.getvalue()
+        self.assertTrue(out)
         if msg:
-            self.assertIn(msg, log.getvalue())
+            msgs = (msg,) if isinstance(msg, str) else msg
+            for item in msgs:
+                self.assertIn(item, out)
         if unchanged:
             self.assertEqual(self.snapshot(), before)
+
+    def assert_cli_raises(self, p_exc, *args, silent=True):
+        with patch("sys.stdout", StringIO()) as out, self.assertRaises(p_exc):
+            self.run_cli(*args)
+        if silent:
+            self.assertEqual(out.getvalue(), "")
 
     def test_manual_archive_and_flags(self):
         self.run_cli("archive")
         self.run_cli("archive")
         self.assert_files(TODO_ACTIVE, DONE_ARCHIVED)
 
-        self.todo.write_text(TODO_INIT, encoding="utf-8")
-        self.done.write_text(DONE_INIT, encoding="utf-8")
+        self.reset_files(p_unlink=())
         self.run_cli("-a", "-d", "other.txt", "archive")
         self.assert_files(TODO_ACTIVE, DONE_INIT)
         self.assertEqual(
@@ -132,16 +176,15 @@ class ArchiveCLITest(CommandTest):
         )
 
     def test_no_final_newline_and_disabled_backup(self):
-        Path("test.conf").write_text(
-            "[topydo]\nbackup_count = 0\n", encoding="utf-8"
+        self.reset_files(
+            p_done=b"x 2020-01-01 Earlier",
+            p_conf="[topydo]\nbackup_count = 0\n",
         )
-        self.done.write_bytes(b"x 2020-01-01 Earlier")
         self.run_cli("archive")
         self.assert_files(TODO_ACTIVE, DONE_ARCHIVED)
         self.assertFalse(Path(".todo.bak").exists())
 
-        self.todo.write_text(TODO_INIT, encoding="utf-8")
-        self.done.write_text(DONE_INIT, encoding="utf-8")
+        self.reset_files(p_unlink=())
         Path(".todo.bak").mkdir()
         self.run_cli("archive")
         self.assert_files(TODO_ACTIVE, DONE_ARCHIVED)
@@ -164,10 +207,10 @@ class ArchiveCLITest(CommandTest):
         Path("other").mkdir()
         todo = self.todo.rename("other/todo.txt")
         for flags in ([], ["-a"]):
-            with self.subTest(flags), patch("sys.stdout"):
-                self.run_cli(*flags, "-t", str(todo), "archive")
+            with self.subTest(flags):
+                self.run_cli_quiet(*flags, "-t", str(todo), "archive")
                 self.assert_files(TODO_ACTIVE, DONE_ARCHIVED, todo)
-                self.run_cli(*flags, "-t", str(todo), "revert")
+                self.run_cli_quiet(*flags, "-t", str(todo), "revert")
                 self.assert_files(TODO_INIT, DONE_INIT, todo)
 
     def test_multistep_revert_after_manual_archive(self):
@@ -176,51 +219,44 @@ class ArchiveCLITest(CommandTest):
             b"\nx 2020-01-01 Earlier   \n",
             b"  x 2020-01-01 Earlier\r\n",
         ):
-            with self.subTest(raw=raw), patch("sys.stdout"):
-                self.todo.write_text(TODO_INIT, encoding="utf-8")
-                self.done.write_bytes(raw)
-                if Path(".todo.bak").exists():
-                    Path(".todo.bak").unlink()
-                self.run_cli("-a", "archive")
-                self.run_cli("-a", "add", "Later")
-                self.run_cli("-a", "revert")
-                self.run_cli("-a", "revert")
+            with self.subTest(raw=raw):
+                self.reset_files(p_done=raw)
+                self.run_cli_quiet("-a", "archive")
+                self.run_cli_quiet("-a", "add", "Later")
+                self.run_cli_quiet("-a", "revert")
+                self.run_cli_quiet("-a", "revert")
                 self.assert_files(TODO_INIT, DONE_INIT)
 
     def test_revert_wrong_archive_path_and_ordering(self):
-        with patch("sys.stdout"):
-            self.run_cli("-d", "other.txt", "archive")
-            self.assert_cli_fails("revert", msg="Archive has changed")
-            self.run_cli("do", "1")
-            self.assert_cli_fails(
-                "-d", "other.txt", "revert", "2", msg="Revert newer changes"
-            )
-            self.run_cli("revert")
-            self.run_cli("-d", "other.txt", "revert")
+        self.run_cli_quiet("-d", "other.txt", "archive")
+        self.assert_cli_fails("revert", msg="Archive has changed")
+        self.run_cli_quiet("do", "1")
+        self.assert_cli_fails(
+            "-d", "other.txt", "revert", "2", msg="Revert newer changes"
+        )
+        self.run_cli_quiet("revert")
+        self.run_cli_quiet("-d", "other.txt", "revert")
         self.assert_files(TODO_INIT, DONE_INIT)
         self.assertEqual(Path("other.txt").read_bytes(), b"")
 
         Path("test.conf").write_text(
             "[topydo]\narchive_filename =\n", encoding="utf-8"
         )
-        with patch("sys.stdout"):
-            self.run_cli("add", "Added")
-            self.run_cli("archive")
-            self.assert_cli_fails(
-                "revert", "2", msg="Revert the manual archive first."
-            )
-            self.run_cli("revert")
-            self.run_cli("revert")
+        self.run_cli_quiet("add", "Added")
+        self.run_cli_quiet("archive")
+        self.assert_cli_fails(
+            "revert", "2", msg="Revert the manual archive first."
+        )
+        self.run_cli_quiet("revert")
+        self.run_cli_quiet("revert")
         self.assert_files(TODO_INIT, DONE_INIT)
 
     def test_revert_zero_deleted_todo_and_none_todolist(self):
-        with patch("sys.stdout"):
-            self.run_cli("-a", "archive")
+        self.run_cli_quiet("-a", "archive")
         self.assert_cli_fails("-a", "revert", "0", msg="out range")
 
         self.todo.unlink()
-        with patch("sys.stdout"):
-            self.run_cli("revert", "1")
+        self.run_cli_quiet("revert", "1")
         self.assert_files(TODO_INIT, DONE_INIT)
 
         self.run_cli("archive")
@@ -232,18 +268,14 @@ class ArchiveCLITest(CommandTest):
         self.assertEqual(out, [])
         self.assertTrue(err)
         self.assertEqual(self.snapshot(), snap)
-        with patch("sys.stdout"):
-            self.run_cli("revert")
+        self.run_cli_quiet("revert")
         self.assert_files(TODO_INIT, DONE_INIT)
 
         # Ordinary non-manual-archive revert 0 keeps upstream behavior.
-        self.todo.write_text("Open\n", encoding="utf-8")
-        if Path(".todo.bak").exists():
-            Path(".todo.bak").unlink()
-        with patch("sys.stdout"):
-            self.run_cli("-a", "add", "First")
-            self.run_cli("-a", "add", "Second")
-            self.run_cli("-a", "revert", "0")
+        self.reset_files(p_todo="Open\n", p_done=DONE_INIT)
+        self.run_cli_quiet("-a", "add", "First")
+        self.run_cli_quiet("-a", "add", "Second")
+        self.run_cli_quiet("-a", "revert", "0")
         self.assertEqual(self.todo.read_text(encoding="utf-8"), "Open\n")
 
     def test_initialized_dependency_graph_cleanup_and_revert(self):
@@ -263,8 +295,7 @@ class ArchiveCLITest(CommandTest):
             DONE_INIT + "x 2016-01-02 Parent\nx 2025-01-02 Other\n",
         )
         self.todo.write_text(todolist.print_todos() + "\n", encoding="utf-8")
-        with patch("sys.stdout"):
-            self.run_cli("-a", "revert")
+        self.run_cli_quiet("-a", "revert")
         self.assert_files(deps, DONE_INIT)
 
     def test_failed_backup_and_help_arguments(self):
@@ -277,13 +308,13 @@ class ArchiveCLITest(CommandTest):
             ):
                 self.assert_cli_fails("archive")
         self.done.write_text(DONE_INIT, encoding="utf-8")
-        for args in (
-            ["help", "archive"],
-            ["archive", "help"],
-            ["archive", "1"],
+        for args, msgs in (
+            (["help", "archive"], ("Synopsis: archive", "-d <FILE>", "-a")),
+            (["archive", "help"], ("Synopsis: archive", "revert")),
+            (["archive", "1"], ("Synopsis: archive",)),
         ):
             with self.subTest(args):
-                self.assert_cli_fails(*args, msg="Synopsis: archive")
+                self.assert_cli_fails(*args, msg=msgs)
         self.assertFalse(Path(".todo.bak").exists())
 
     def test_invalid_destinations_and_corrupt_backup(self):
@@ -325,48 +356,35 @@ class ArchiveCLITest(CommandTest):
         )
         for kind, fail_cmd, retry_cmd, conf in cases:
             with self.subTest(kind=kind):
-                self.todo.write_text(TODO_INIT, encoding="utf-8")
-                self.done.write_text(DONE_INIT, encoding="utf-8")
-                Path("test.conf").write_text(conf, encoding="utf-8")
-                if Path(".todo.bak").exists():
-                    Path(".todo.bak").unlink()
+                self.reset_files(p_conf=conf)
                 self.run_cli("-a", "archive")
                 bak_before = Path(".todo.bak").read_bytes()
-                with patch("sys.stdout", StringIO()) as out, \
-                        _patch_todo_write(kind), self.assertRaises(OSError):
-                    self.run_cli(*fail_cmd)
-                self.assertEqual(out.getvalue(), "")
+                with _patch_todo_write(kind):
+                    self.assert_cli_raises(OSError, *fail_cmd)
                 self.assertEqual(
                     self.done.read_text(encoding="utf-8"), DONE_ARCHIVED
                 )
                 self.assertEqual(Path(".todo.bak").read_bytes(), bak_before)
-                with patch("sys.stdout"):
-                    self.run_cli(*retry_cmd)
+                self.run_cli_quiet(*retry_cmd)
                 self.assert_files(TODO_INIT, DONE_INIT)
 
     def test_deleted_todo_and_chain_recovery_do_not_erase_backup(self):
         self.run_cli("-a", "archive")
         bak_before = Path(".todo.bak").read_bytes()
         self.todo.unlink()
-        with patch("sys.stdout", StringIO()) as out, \
-                _patch_todo_write("eacces"), self.assertRaises(OSError):
-            self.run_cli("-a", "revert", "1")
-        self.assertEqual(out.getvalue(), "")
+        with _patch_todo_write("eacces"):
+            self.assert_cli_raises(OSError, "-a", "revert", "1")
         self.assertEqual(self.done.read_text(encoding="utf-8"), DONE_ARCHIVED)
         self.assertEqual(Path(".todo.bak").read_bytes(), bak_before)
-        with patch("sys.stdout"):
-            self.run_cli("-a", "revert", "1")
+        self.run_cli_quiet("-a", "revert", "1")
         self.assert_files(TODO_INIT, DONE_INIT)
 
-        with _patch_todo_write("write"), self.assertRaises(OSError):
-            self.run_cli("-a", "archive")
+        with _patch_todo_write("write"):
+            self.assert_cli_raises(OSError, "-a", "archive", silent=False)
         self.assertEqual(self.todo.stat().st_size, 0)
-        with patch("sys.stdout", StringIO()) as out, \
-                _patch_todo_write("write"), self.assertRaises(OSError):
-            self.run_cli("-a", "revert", "1")
-        self.assertEqual(out.getvalue(), "")
-        with patch("sys.stdout"):
-            self.run_cli("-a", "revert", "1")
+        with _patch_todo_write("write"):
+            self.assert_cli_raises(OSError, "-a", "revert", "1")
+        self.run_cli_quiet("-a", "revert", "1")
         self.assert_files(TODO_INIT, DONE_INIT)
 
     def test_undo_done_and_backup_delete_failures_remain_retryable(self):
@@ -383,45 +401,24 @@ class ArchiveCLITest(CommandTest):
                 raise OSError(errno.ENOSPC, "Disk full")
             return orig_write(p_handle, p_data)
 
-        with patch("sys.stdout", StringIO()) as out, patch.object(
-            archive_mod, "_write_bytes", side_effect=fail_once
-        ), self.assertRaises(OSError):
-            self.run_cli("-a", "revert")
-        self.assertEqual(out.getvalue(), "")
+        with patch.object(archive_mod, "_write_bytes", side_effect=fail_once):
+            self.assert_cli_raises(OSError, "-a", "revert")
         self.assert_files(TODO_INIT, DONE_ARCHIVED)
-        with patch("sys.stdout"):
-            self.run_cli("-a", "revert", "1")
+        self.run_cli_quiet("-a", "revert", "1")
         self.assert_files(TODO_INIT, DONE_INIT)
 
         for partial in (False, True):
             with self.subTest(partial=partial):
-                self.todo.write_text(TODO_INIT, encoding="utf-8")
-                self.done.write_text(DONE_INIT, encoding="utf-8")
-                if Path(".todo.bak").exists():
-                    Path(".todo.bak").unlink()
-                with patch("sys.stdout"):
-                    self.run_cli("-a", "add", "Prior")
+                self.reset_files()
+                self.run_cli_quiet("-a", "add", "Prior")
                 self.run_cli("-a", "archive")
-
-                def bad_bak_write(p_cs, p_partial=partial):
-                    if p_partial:
-                        p_cs.json_file.seek(0)
-                        p_cs.json_file.truncate()
-                        p_cs.json_file.write(b"x\x9cBAD")
-                        p_cs.json_file.flush()
-                    raise OSError(errno.ENOSPC, "Disk full")
-
-                with patch("sys.stdout", StringIO()) as out, patch.object(
-                    ChangeSet, "_write", bad_bak_write
-                ), self.assertRaises(OSError):
-                    self.run_cli("-a", "revert")
-                self.assertEqual(out.getvalue(), "")
+                with _patch_backup_write(b"x\x9cBAD" if partial else None):
+                    self.assert_cli_raises(OSError, "-a", "revert")
                 self.assertEqual(
                     self.done.read_text(encoding="utf-8"), DONE_ARCHIVED
                 )
-                with patch("sys.stdout"):
-                    self.run_cli("-a", "revert", "1")
-                    self.run_cli("-a", "revert")
+                self.run_cli_quiet("-a", "revert", "1")
+                self.run_cli_quiet("-a", "revert")
                 self.assert_files(TODO_INIT, DONE_INIT)
 
         self.run_cli("-a", "archive")
@@ -429,15 +426,7 @@ class ArchiveCLITest(CommandTest):
         snap = self.snapshot()
         todolist = TodoList(TODO_ACTIVE.splitlines())
         out_msgs, err_msgs = [], []
-
-        def direct_bad_write(p_cs):
-            p_cs.json_file.seek(0)
-            p_cs.json_file.truncate()
-            p_cs.json_file.write(b"x\x9cBAD")
-            p_cs.json_file.flush()
-            raise OSError(errno.ENOSPC, "Disk full")
-
-        with patch.object(ChangeSet, "_write", direct_bad_write):
+        with _patch_backup_write(b"x\x9cBAD"):
             res = RevertCommand(
                 [], todolist, out_msgs.append, err_msgs.append
             ).execute()
@@ -448,43 +437,29 @@ class ArchiveCLITest(CommandTest):
         self.assertEqual(self.snapshot(), snap)
 
     def test_redo_corrupt_backup_and_archive_todo_write_failures(self):
-        with patch("sys.stdout"):
-            self.run_cli("-a", "add", "Prior")
-            self.run_cli("-a", "archive")
-            self.run_cli("-a", "revert")
+        self.run_cli_quiet("-a", "add", "Prior")
+        self.run_cli_quiet("-a", "archive")
+        self.run_cli_quiet("-a", "revert")
         before = self.snapshot()
-
-        def corrupt_write(p_cs):
-            p_cs.json_file.seek(0)
-            p_cs.json_file.truncate()
-            p_cs.json_file.write(b"x\x9cCORRUPT")
-            p_cs.json_file.flush()
-            raise OSError(errno.ENOSPC, "Disk full")
-
-        with patch.object(ChangeSet, "_write", corrupt_write):
+        with _patch_backup_write(b"x\x9cCORRUPT"):
             self.assert_cli_fails("-a", "archive")
         self.assertEqual(self.snapshot(), before)
         self.run_cli("-a", "archive")
-        with patch("sys.stdout"):
-            self.run_cli("-a", "revert")
-            self.run_cli("-a", "revert")
+        self.run_cli_quiet("-a", "revert")
+        self.run_cli_quiet("-a", "revert")
         self.assert_files(TODO_INIT, DONE_INIT)
 
         for bc, existing in ((5, True), (0, True), (0, False)):
             with self.subTest(backup_count=bc, existing=existing):
-                self.todo.write_text(TODO_INIT, encoding="utf-8")
-                if existing:
-                    self.done.write_text(DONE_INIT, encoding="utf-8")
-                elif self.done.exists():
-                    self.done.unlink()
-                Path("test.conf").write_text(
-                    f"[topydo]\nbackup_count = {bc}\n", encoding="utf-8"
+                self.reset_files(
+                    p_done=DONE_INIT if existing else None,
+                    p_conf=f"[topydo]\nbackup_count = {bc}\n",
                 )
-                if Path(".todo.bak").exists():
-                    Path(".todo.bak").unlink()
                 snap = self.snapshot()
-                with _patch_todo_write("eacces"), self.assertRaises(OSError):
-                    self.run_cli("-a", "archive")
+                with _patch_todo_write("eacces"):
+                    self.assert_cli_raises(
+                        OSError, "-a", "archive", silent=False
+                    )
                 self.assertEqual(self.snapshot(), snap)
                 self.run_cli("-a", "archive")
                 expected_done = (
@@ -492,13 +467,11 @@ class ArchiveCLITest(CommandTest):
                 )
                 self.assert_files(TODO_ACTIVE, expected_done)
 
-        self.todo.write_text(TODO_INIT, encoding="utf-8")
-        self.done.write_text(DONE_INIT, encoding="utf-8")
-        Path("test.conf").write_text(
-            "[topydo]\nbackup_count = 0\n", encoding="utf-8"
+        self.reset_files(
+            p_conf="[topydo]\nbackup_count = 0\n", p_unlink=()
         )
-        with _patch_todo_write("write"), self.assertRaises(OSError):
-            self.run_cli("-a", "archive")
+        with _patch_todo_write("write"):
+            self.assert_cli_raises(OSError, "-a", "archive", silent=False)
         self.assertEqual(self.done.read_text(encoding="utf-8"), DONE_ARCHIVED)
 
     def test_interactive_revert_retry_and_partial_transaction_abort(self):
@@ -529,9 +502,8 @@ class ArchiveCLITest(CommandTest):
             app._post_execute()
         self.assert_files(TODO_INIT, DONE_INIT)
 
-        with patch("sys.stdout"):
-            self.run_cli("-a", "add", "Extra")
-            self.run_cli("-a", "archive")
+        self.run_cli_quiet("-a", "add", "Extra")
+        self.run_cli_quiet("-a", "archive")
         app = _App()
         app.todolist.add("x 2020-01-03 Done2")
         self.assertTrue(app._execute(ArchiveCommand, []))
@@ -539,11 +511,13 @@ class ArchiveCLITest(CommandTest):
         snap = self.snapshot()
         out_msgs, err_msgs = [], []
         app._backup(RevertCommand)
-        cmd1 = RevertCommand(["1"], app.todolist, out_msgs.append,
-                             err_msgs.append)
+        cmd1 = RevertCommand(
+            ["1"], app.todolist, out_msgs.append, err_msgs.append
+        )
         self.assertIsNot(cmd1.execute(), False)
-        cmd2 = RevertCommand(["2"], app.todolist, out_msgs.append,
-                             err_msgs.append)
+        cmd2 = RevertCommand(
+            ["2"], app.todolist, out_msgs.append, err_msgs.append
+        )
         self.assertIs(cmd2.execute(), False)
         self.assertEqual(out_msgs, [])
         self.assertIn("Revert the manual archive first.", err_msgs)
@@ -561,30 +535,22 @@ class ArchiveCLITest(CommandTest):
             "x Parent\tid:1\nChild p:1\n",
         )
         for text in layouts:
-            with self.subTest(text=text), patch("sys.stdout"):
-                self.todo.write_text(text, encoding="utf-8")
-                self.done.write_text(DONE_INIT, encoding="utf-8")
-                if Path(".todo.bak").exists():
-                    Path(".todo.bak").unlink()
-                self.run_cli("-a", "archive")
-                self.run_cli("-a", "revert")
+            with self.subTest(text=text):
+                self.reset_files(p_todo=text)
+                self.run_cli_quiet("-a", "archive")
+                self.run_cli_quiet("-a", "revert")
                 self.assert_files(text, DONE_INIT)
 
         partial_deps = "Open task\nx Parent  id:1\nChild p:1\n"
-        self.todo.write_text(partial_deps, encoding="utf-8")
-        self.done.write_text(DONE_INIT, encoding="utf-8")
-        if Path(".todo.bak").exists():
-            Path(".todo.bak").unlink()
+        self.reset_files(p_todo=partial_deps)
 
         def partial_write(p_self, _data):
             Path(p_self.path).write_bytes(b"Op")
             raise OSError(errno.ENOSPC, "partial")
 
-        with patch.object(TodoFile, "write", partial_write), \
-                self.assertRaises(OSError):
-            self.run_cli("-a", "archive")
-        with patch("sys.stdout"):
-            self.run_cli("-a", "revert", "1")
+        with patch.object(TodoFile, "write", partial_write):
+            self.assert_cli_raises(OSError, "-a", "archive", silent=False)
+        self.run_cli_quiet("-a", "revert", "1")
         self.assert_files(partial_deps, DONE_INIT)
 
         self.run_cli("-a", "archive")
@@ -599,9 +565,8 @@ class ArchiveCLITest(CommandTest):
 
         self.todo.write_text("Open\n", encoding="utf-8")
         Path(".todo.bak").write_bytes(zlib.compress(b'{"other": null}'))
-        with patch("sys.stdout"):
-            self.run_cli("-a", "add", "Later")
-            self.run_cli("-a", "revert")
+        self.run_cli_quiet("-a", "add", "Later")
+        self.run_cli_quiet("-a", "revert")
         self.assert_files("Open\n", DONE_INIT)
 
         bad_snap = zlib.compress(
@@ -634,11 +599,12 @@ class ArchiveCLITest(CommandTest):
                 patch.object(
                     archive_mod, "_read_state",
                     return_value=archive_mod._UNREADABLE,
-                ), self.assertRaises(PermissionError):
-            self.run_cli("-a", "archive")
+                ):
+            self.assert_cli_raises(
+                PermissionError, "-a", "archive", silent=False
+            )
         self.assertEqual(self.done.read_text(encoding="utf-8"), DONE_ARCHIVED)
-        with patch("sys.stdout"):
-            self.run_cli("-a", "revert", "1")
+        self.run_cli_quiet("-a", "revert", "1")
         self.assert_files(TODO_INIT, DONE_INIT)
 
         if os.name != 'nt':
@@ -656,10 +622,7 @@ class ArchiveCLITest(CommandTest):
 
         for share in (0, 1):
             with self.subTest(share=share):
-                self.todo.write_text(TODO_INIT, encoding="utf-8")
-                self.done.write_text(DONE_INIT, encoding="utf-8")
-                if Path(".todo.bak").exists():
-                    Path(".todo.bak").unlink()
+                self.reset_files()
                 handle = [None]
 
                 def lock_write(p_self, p_data, p_share=share, p_h=handle):
@@ -671,9 +634,10 @@ class ArchiveCLITest(CommandTest):
                     orig_write(p_self, p_data)
 
                 try:
-                    with patch.object(TodoFile, "write", lock_write), \
-                            self.assertRaises(PermissionError):
-                        self.run_cli("-a", "archive")
+                    with patch.object(TodoFile, "write", lock_write):
+                        self.assert_cli_raises(
+                            PermissionError, "-a", "archive", silent=False
+                        )
                 finally:
                     if handle[0] is not None:
                         close(handle[0])
@@ -681,59 +645,46 @@ class ArchiveCLITest(CommandTest):
                 self.assertFalse(Path(".todo.bak").exists())
                 self.run_cli("-a", "archive")
                 self.assert_files(TODO_ACTIVE, DONE_ARCHIVED)
-                with patch("sys.stdout"):
-                    self.run_cli("-a", "revert")
+                self.run_cli_quiet("-a", "revert")
                 self.assert_files(TODO_INIT, DONE_INIT)
 
     def test_manual_archive_destination_binding_and_equivalent_paths(self):
-        Path("test.conf").write_text(
-            "[topydo]\narchive_filename =\n", encoding="utf-8"
-        )
         todo_text = "open task\nx Daily review\n"
         done_text = "x Daily review\n"
         custom = Path("custom.done.txt")
+        Path("test.conf").write_text(
+            "[topydo]\narchive_filename =\n", encoding="utf-8"
+        )
+
+        def seed_custom():
+            self.reset_files(
+                todo_text, done_text, p_unlink=(".todo.bak", "custom.done.txt")
+            )
+            self.run_cli("-a", "-d", "custom.done.txt", "archive")
 
         # Exact wrong-path equal-content case (both plain and numbered revert).
-        for recovery_args in (["-a", "-d", "custom.done.txt", "revert"],
-                              ["-a", "-d", "custom.done.txt", "revert", "1"]):
-            with self.subTest(recovery=recovery_args):
-                self.todo.write_text(todo_text, encoding="utf-8")
-                self.done.write_text(done_text, encoding="utf-8")
-                if custom.exists():
-                    custom.unlink()
-                if Path(".todo.bak").exists():
-                    Path(".todo.bak").unlink()
-                self.run_cli("-a", "-d", "custom.done.txt", "archive")
-                self.assert_cli_fails(
-                    "-a", "revert", msg="Archive has changed"
-                )
-                self.assert_cli_fails(
-                    "-a", "revert", "1", msg="Archive has changed"
-                )
-                with patch("sys.stdout"):
-                    self.run_cli(*recovery_args)
+        for rev in (["revert"], ["revert", "1"]):
+            with self.subTest(recovery=rev):
+                seed_custom()
+                for bad in (["revert"], ["revert", "1"]):
+                    self.assert_cli_fails(
+                        "-a", *bad, msg="Archive has changed"
+                    )
+                self.run_cli_quiet("-a", "-d", "custom.done.txt", *rev)
                 self.assert_files(todo_text, done_text)
                 self.assertEqual(custom.read_bytes(), b"")
 
         # Reverse wrong-path equal-content case: default archive, custom -d.
-        self.todo.write_text(todo_text, encoding="utf-8")
-        if self.done.exists():
-            self.done.unlink()
+        self.reset_files(todo_text, None)
         custom.write_text(done_text, encoding="utf-8")
-        Path(".todo.bak").unlink()
         self.run_cli("-a", "archive")
-        self.assert_cli_fails(
-            "-a", "-d", "custom.done.txt", "revert", msg="Archive has changed"
-        )
-        self.assert_cli_fails(
-            "-a", "-d", "custom.done.txt", "revert", "1",
-            msg="Archive has changed",
-        )
-        with patch("sys.stdout"):
-            self.run_cli("-a", "revert")
-        self.assertEqual(self.todo.read_text(encoding="utf-8"), todo_text)
+        for rev in (["revert"], ["revert", "1"]):
+            self.assert_cli_fails(
+                "-a", "-d", "custom.done.txt", *rev, msg="Archive has changed"
+            )
+        self.run_cli_quiet("-a", "revert")
+        self.assert_files(todo_text, done_text, done_path=custom)
         self.assertEqual(self.done.read_bytes(), b"")
-        self.assertEqual(custom.read_text(encoding="utf-8"), done_text)
 
         # Equivalent paths (relative, .., absolute, hardlink, Windows forms).
         Path("sub").mkdir()
@@ -749,27 +700,15 @@ class ArchiveCLITest(CommandTest):
             ])
         for alt in equivs:
             with self.subTest(equiv=alt):
-                self.todo.write_text(todo_text, encoding="utf-8")
-                self.done.write_text(done_text, encoding="utf-8")
-                if custom.exists():
-                    custom.unlink()
-                if Path(".todo.bak").exists():
-                    Path(".todo.bak").unlink()
-                self.run_cli("-a", "-d", "custom.done.txt", "archive")
-                with patch("sys.stdout"):
-                    self.run_cli("-a", "-d", alt, "revert")
+                seed_custom()
+                self.run_cli_quiet("-a", "-d", alt, "revert")
                 self.assert_files(todo_text, done_text)
                 self.assertEqual(custom.read_bytes(), b"")
 
         # Hardlink equivalent path and missing-destination fail-closed guard.
-        self.todo.write_text(todo_text, encoding="utf-8")
-        self.done.write_text(done_text, encoding="utf-8")
-        custom.unlink()
-        Path(".todo.bak").unlink()
-        self.run_cli("-a", "-d", "custom.done.txt", "archive")
+        seed_custom()
         os.link(custom, "hl.done.txt")
-        with patch("sys.stdout"):
-            self.run_cli("-a", "-d", "hl.done.txt", "revert")
+        self.run_cli_quiet("-a", "-d", "hl.done.txt", "revert")
         self.assert_files(todo_text, done_text)
         self.assertEqual(custom.read_bytes(), b"")
 
@@ -798,27 +737,15 @@ class ArchiveCLITest(CommandTest):
                 for rev in (["revert"], ["revert", "1"]):
                     with self.subTest(sep=repr(sep), case=name, rev=rev):
                         t0, d0 = todo_t.format(sep), done_t.format(sep)
-                        self.todo.write_text(t0, encoding="utf-8")
+                        self.reset_files(p_todo=t0, p_done=None)
                         custom.write_text(d0, encoding="utf-8")
-                        if Path(".todo.bak").exists():
-                            Path(".todo.bak").unlink()
                         self.run_cli("-a", "-d", "custom.done.txt", "archive")
-                        self.assertEqual(
-                            self.todo.read_text(encoding="utf-8"),
-                            mid_t.format(sep),
+                        self.assert_files(
+                            mid_t.format(sep), mid_d.format(sep),
+                            done_path=custom,
                         )
-                        self.assertEqual(
-                            custom.read_text(encoding="utf-8"),
-                            mid_d.format(sep),
-                        )
-                        with patch("sys.stdout"):
-                            self.run_cli("-a", "-d", "custom.done.txt", *rev)
-                        self.assertEqual(
-                            self.todo.read_text(encoding="utf-8"), t0
-                        )
-                        self.assertEqual(
-                            custom.read_text(encoding="utf-8"), d0
-                        )
+                        self.run_cli_quiet("-a", "-d", "custom.done.txt", *rev)
+                        self.assert_files(t0, d0, done_path=custom)
 
 
 if __name__ == '__main__':

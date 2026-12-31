@@ -55,6 +55,10 @@ def _abort_hooks(p_todolist):
 
 
 def _commit_manual_revert(p_timestamp, p_label, p_out, p_backup=None):
+    """
+    Rewrite the bound archive and delete the backup entry after todo.txt is
+    persisted, restoring both files on backup failure before printing output.
+    """
     from topydo.commands.ArchiveCommand import _restore_bytes, undo_archive
     bak_path = get_backup_path()
     if p_backup is None and not os.path.lexists(bak_path):
@@ -129,6 +133,11 @@ class RevertCommand(Command):
         ))
 
     def _revert_manual_archive(self, p_timestamp):
+        """
+        Validate the bound archive read-only and defer archive/backup writes
+        until _post_execute() saves todo.txt. Rejects todolist=None so archived
+        items cannot be removed without restoring todo.txt.
+        """
         from topydo.commands.ArchiveCommand import _valid_record, undo_archive
         if self.todolist is None:
             self.error("Cannot revert manual archive without a todo list.")
@@ -257,5 +266,8 @@ the state before execution of `add Bar`.
   file.
   Topydo will refuse to revert, if any changes to todo file were made by
   external application after the latest backup. To force a `revert` action use
-  it with a NUMBER.\
+  it with a NUMBER.
+* To undo a manual `archive`, revert newer changes first. If you chose an
+  archive with `-d`, use the same path here. Revert checks that the archive
+  still contains the expected tasks before removing them.\
 """

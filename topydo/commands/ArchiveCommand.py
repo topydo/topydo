@@ -129,12 +129,21 @@ def _valid_backup_dict(p_data):
 
 
 def _logical_lines(p_todolist):
+    """Split using universal newlines to keep U+2028/U+2029/U+0085 intact."""
     return io.StringIO(
         p_todolist.print_todos() + '\n', newline=None
     ).readlines()
 
 
 class _ArchiveChangeSet(ChangeSet):
+    """
+    Add the resolved archive path to the usual three backup fields.
+
+    Two archives can contain identical tasks. Undo needs the destination
+    of this move to tell which copy to remove. Ordinary backups keep their
+    existing format.
+    """
+
     def __init__(self, p_todolist, p_prior, p_dest):
         super().__init__(p_todolist, p_prior, p_label=['archive'])
         self._dest = p_dest
@@ -198,6 +207,10 @@ def _stat_sig(p_path):
 
 
 def _todo_unchanged(p_todo, p_prev_todo, p_prev_stat, p_exc):
+    """
+    Only allow rollback when todo.txt is proven unchanged so a partial write
+    never discards the backup or archive.
+    """
     if p_prev_todo is _UNREADABLE:
         return False
     current = _read_state(p_todo)
@@ -254,6 +267,7 @@ def _reparse(p_cls, p_todolist):
 
 
 def _stage_archive(p_todolist, p_previous_bytes):
+    """Run the usual in-memory move on copies before changing either file."""
     raw = b'' if p_previous_bytes is _ABSENT else p_previous_bytes
     lines = io.StringIO(raw.decode('utf-8'), newline=None)
     previous = lines.readlines()
@@ -271,6 +285,7 @@ def _stage_archive(p_todolist, p_previous_bytes):
 def _write_and_backup(
     p_archive, p_prev, p_updated, p_active, p_backup, p_prev_bak
 ):
+    """Write archive before backup and restore prior bytes on error."""
     try:
         _write_bytes(p_archive, _format_todos(p_updated).encode('utf-8'))
         if p_backup:
@@ -307,7 +322,11 @@ def _expected_archive_states(p_backup):
 
 
 def undo_archive(p_backup, p_apply=True):
-    """Restore the archive only when it still matches the manual move."""
+    """
+    Verify the recorded archive path and expected content, then restore the
+    archive when p_apply is True. Callers pass p_apply=False before writing
+    todo.txt so a failed todo write leaves the archive and backup intact.
+    """
     dest, states = _expected_archive_states(p_backup)
     path, todo_state = _validate_paths(True, False)
     if not _same_path(dest, path):
@@ -347,6 +366,18 @@ def _rollback_archive(p_list, p_orig, p_todo, p_todo_state, p_saved, p_exc):
 
 class ArchiveCommand(Command):
     def __init__(self, p_todolist, p_archive_list, *args):
+        """
+        Constructor.
+
+        p_todolist where all completed items will be moved from.
+        p_archive_list is the list where the items go to. This can be a
+        TodoListBase class which does no dependency checking, so a better
+        choice for huge done.txt files.
+
+        When invoked as a subcommand, p_todolist receives the argument list,
+        p_archive_list receives the active TodoList, and *args forwards the
+        optional Command callbacks (p_out, p_err, p_prompt).
+        """
         if hasattr(p_todolist, 'todos'):
             super().__init__([], p_todolist)
             self.archive = p_archive_list
@@ -389,6 +420,11 @@ class ArchiveCommand(Command):
         ))
 
     def _archive_file(self):
+        """
+        Save completed tasks and the optional backup before the CLI writes
+        todo.txt. If that final write fails, _finish_archive's rollback hook
+        can restore the old files while the original tasks are still safe.
+        """
         (path, todo_state), bak_path = _validate_paths(), get_backup_path()
         new_arch = not os.path.lexists(path)
         new_bak = config().backup_count() > 0 and not os.path.lexists(bak_path)
@@ -417,7 +453,16 @@ class ArchiveCommand(Command):
         return "Synopsis: archive"
 
     def help(self):
-        return (
-            "Move completed items to the archive, even with -a.\n"
-            "If no path is set, use done.txt in the working directory."
-        )
+        return """\
+Move completed tasks to the archive, even if you disabled automatic
+archiving with -a or an empty archive_filename. If no archive is set,
+topydo uses done.txt in the current directory. Use -d <FILE> before
+the command to choose a different file.
+
+    topydo -a -d other.txt archive
+    topydo -a -d other.txt revert
+
+To undo the move, enable backups before archiving and run revert with
+the same archive path. Undo any newer changes first. If you move the
+archive or edit its tasks, revert may refuse to undo the move.\
+"""
